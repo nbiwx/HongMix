@@ -134,9 +134,9 @@ enum ReplayTake: String, Codable, CaseIterable, Identifiable {
     var label: String {
         switch self {
         case .cut: return L("컷")
-        case .mix: return "Mix"
-        case .wipe: return "Wipe"
-        default: return "Stinger \(stingerSlot ?? 1)"
+        case .mix: return LH("Mix")
+        case .wipe: return LH("Wipe")
+        default: return LH("Stinger \(stingerSlot ?? 1)")
         }
     }
     var hasDuration: Bool { self == .mix || self == .wipe }

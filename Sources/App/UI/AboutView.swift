@@ -289,12 +289,12 @@ struct AboutView: View {
 
             if showSecret {
                 VStack(spacing: 6) {
-                    Text("You found it.").font(.headline)
-                    Text("HongMix was made by Hong Seunghoon for his friends —\nthe people who fill every broadcast with good times.\nThank you for being one of them.")
+                    Text(LH("You found it.")).font(.headline)
+                    Text(LH("HongMix was made by Hong Seunghoon for his friends —\nthe people who fill every broadcast with good times.\nThank you for being one of them."))
                         .multilineTextAlignment(.center)
                     Text("나는 방송을 사랑하고, 기술을 사랑합니다.\n당신들의 의견을 존중합니다.")
                         .multilineTextAlignment(.center).padding(.top, 4)
-                    Text("I love broadcasting, and I love technology.\nI respect your opinions.")
+                    Text(LH("I love broadcasting, and I love technology.\nI respect your opinions."))
                         .font(.callout).multilineTextAlignment(.center).foregroundColor(.secondary)
                     Text("— 홍승훈 Hong Seunghoon").font(.caption).foregroundColor(.secondary)
                 }

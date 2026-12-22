@@ -164,7 +164,7 @@ struct StartupCheckView: View {
                         tint: u.battery != nil && !u.onAC ? .orange : .green, tag: u.battery != nil && !u.onAC)
                     Row(L("방해 금지"), !focus.installed ? L("승인 필요") : (focus.isOn ? L("켜짐") : L("꺼짐")),
                         tint: focus.isOn ? .orange : .secondary, tag: focus.isOn)
-                    Row("Neural Engine", m.neuralCores.map { Lf("%@코어", "\($0)") } ?? "—", tint: .primary)
+                    Row(LH("Neural Engine"), m.neuralCores.map { Lf("%@코어", "\($0)") } ?? "—", tint: .primary)
                     Row(L("발열"), thermalText(u.thermal), tint: u.thermal == .nominal || u.thermal == .fair ? .green : .orange)
                 }
                 .frame(width: 210)

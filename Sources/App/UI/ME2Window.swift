@@ -357,7 +357,7 @@ private struct ME2Keys: View {
                     .help(L("ME 2만 Fade To Black"))
             }
             HStack(spacing: 6) {
-                FlatButton(title: "STINGER", height: 26, fontSize: 11, weight: .bold) { engine.me2Stinger() }
+                FlatButton(title: LH("STINGER"), height: 26, fontSize: 11, weight: .bold) { engine.me2Stinger() }
                     .contextMenu { ME2StingerMenu(own: panel.stinger) }
                     .help(engine.input(withID: engine.me2StingerConfig.inputID).map {
                         Lf("ME 2 Stinger: %@ · 우클릭: 클립과 컷 지점", $0.name) } ?? L("ME 2 Stinger · 우클릭: 클립 지정"))
@@ -366,7 +366,7 @@ private struct ME2Keys: View {
                     .help(L("ME 1의 Preview를 두 ME에 동시에 컷 (전용 입력은 제외)"))
                 FlatButton(title: L("AUTO 둘 다"), height: 26) { engine.autoBoth() }
                     .help(L("ME 1의 Preview를 두 ME에 동시에 AUTO"))
-                Text("Master").font(.system(size: 10, weight: .bold)).foregroundColor(.secondary).fixedSize()
+                Text(LH("Master")).font(.system(size: 10, weight: .bold)).foregroundColor(.secondary).fixedSize()
                 MasterKeys(height: 26).frame(width: 190)
             }
         }
@@ -687,7 +687,7 @@ struct ME2Settings: View {
                                         options: [(UUID?.none, L("ME 1과 같게 (Stinger 1)"))]
                                             + engine.inputs.filter { $0.kind == .media }.map { (UUID?.some($0.id), "\(engine.number(of: $0)). \($0.name)") })
                                 if p.stinger.inputID != nil {
-                                    NumberField("Cut Point", value: Binding(get: { p.stinger.cutPointMs },
+                                    NumberField(LH("Cut Point"), value: Binding(get: { p.stinger.cutPointMs },
                                                                             set: { engine.setME2Stinger(StingerConfig(inputID: p.stinger.inputID, cutPointMs: $0)) }),
                                                 in: 0...10000, unit: "ms", step: 50)
                                         .frame(maxWidth: .infinity, alignment: .trailing)
@@ -832,7 +832,7 @@ struct MasterKeys: View {
                     engine.toggleMasterOverlay(ch, nil)
                 } assign: { id in engine.masterOverlayIn(ch, id) }
             }
-            FlatButton(title: "M-FTB", active: engine.master.ftbOn, height: height, fontSize: 11, weight: .bold) { engine.toggleMasterFTB() }
+            FlatButton(title: LH("M-FTB"), active: engine.master.ftbOn, height: height, fontSize: 11, weight: .bold) { engine.toggleMasterFTB() }
                 .help(L("Master FTB — 모든 ME와 Master Overlay를 검게"))
         }
         .help(L("Master Overlay: 두 ME 모두 위에 보임 · 우클릭으로 입력 지정"))

@@ -224,28 +224,28 @@ struct InputEditorSheet: View {
 
     static func defaultName(_ k: InputKind) -> String {
         switch k {
-        case .camera: return "Camera"
-        case .media: return "Video"
-        case .stream: return "Stream"
+        case .camera: return LH("Camera")
+        case .media: return LH("Video")
+        case .stream: return LH("Stream")
         case .ndi: return "NDI"
         case .omt: return "OMT"
         case .decklink: return "DeckLink"
-        case .color: return "Colour"
-        case .image: return "Image"
-        case .title: return "Title"
-        case .screen: return "Desktop Capture"
-        case .browser: return "Web Browser"
-        case .audio: return "Audio Input"
-        case .replay: return "Replay A"
-        case .videoCue: return "Video Cue"
-        case .audioPlayer: return "Audio Player"
-        case .photos: return "Photos"                // SlideInputs.swift (editor UI pending)
-        case .pdfSlides: return "Slides"
-        case .virtualSet: return "Virtual Set"
-        case .multiLayout: return "MultiLayout"
-        case .videoCall: return "Guest"
-        case .clock: return "Clock"
-        case .prompter: return "Teleprompter"
+        case .color: return LH("Colour")
+        case .image: return LH("Image")
+        case .title: return LH("Title")
+        case .screen: return LH("Desktop Capture")
+        case .browser: return LH("Web Browser")
+        case .audio: return LH("Audio Input")
+        case .replay: return LH("Replay A")
+        case .videoCue: return LH("Video Cue")
+        case .audioPlayer: return LH("Audio Player")
+        case .photos: return LH("Photos")                // SlideInputs.swift (editor UI pending)
+        case .pdfSlides: return LH("Slides")
+        case .virtualSet: return LH("Virtual Set")
+        case .multiLayout: return LH("MultiLayout")
+        case .videoCall: return LH("Guest")
+        case .clock: return LH("Clock")
+        case .prompter: return LH("Teleprompter")
         }
     }
 
@@ -360,7 +360,7 @@ struct InputEditorSheet: View {
         case .audio: audioSection
         case .replay: replaySection
         case .audioPlayer:
-            Section("Audio Player") {
+            Section(LH("Audio Player")) {
                 if playerExists {
                     // 2.9.6: one Audio Player input (two would each get the same sound: twice as loud)
                     Label(L("이미 있음: Audio Player 입력은 하나만 만들 수 있습니다"), systemImage: "exclamationmark.triangle.fill")
@@ -370,12 +370,12 @@ struct InputEditorSheet: View {
                     .font(.caption).foregroundColor(.secondary)
             }
         case .videoCue:
-            Section("Video Cue") {
+            Section(LH("Video Cue")) {
                 // every player made so far, and one new (each has its own cue lists and decks)
                 Picker(L("플레이어"), selection: Binding(get: { cfg.cuePlayer }, set: { k in
                     if k > VideoCueEngine.players.count { VideoCueEngine.player(k).load(VideoCueList()) }  // its backdrop
                     cfg.cuePlayer = k
-                    if !nameEdited { cfg.name = k == 1 ? "Video Cue" : "Video Cue \(k)" }
+                    if !nameEdited { cfg.name = k == 1 ? LH("Video Cue") : "Video Cue \(k)" }
                 })) {
                     ForEach(1...min(VideoCueEngine.players.count + 1, VideoCueEngine.maxPlayers), id: \.self) { k in
                         Text(k > VideoCueEngine.players.count ? Lf("Video Cue %@ (새로)", "\(k)") : "Video Cue \(k)").tag(k)
@@ -404,12 +404,12 @@ struct InputEditorSheet: View {
         case .powerpoint: pdfSection
         case .virtualSet: virtualSetSection
         case .multiLayout:
-            Section("MultiLayout") {
+            Section(LH("MultiLayout")) {
                 Text(L("상자 최대 8개에 입력을 하나씩 넣고, 장면을 고르면 상자들이 애니메이션으로 이동합니다. 상자, 장면, 배경은 MultiLayouts 창(아래쪽 버튼)에서 편집합니다."))
                     .font(.caption).foregroundColor(.secondary)
             }
         case .videoCall:
-            Section("Remote Guests") {
+            Section(LH("Remote Guests")) {
                 Stepper(value: $cfg.guestSlot, in: 1...16) {
                     Text(Lf("게스트 자리 %@", "\(cfg.guestSlot)"))
                 }
@@ -793,7 +793,7 @@ struct InputEditorSheet: View {
                 TextField(L("호스트 이름"), text: $host)
             }
             if !streamType.needsURL {
-                NumberField("Port", value: $port, in: 1...65535)
+                NumberField(LH("Port"), value: $port, in: 1...65535)
             }
             if streamType == .rtmpServer {
                 TextField(L("App / Stream Key 경로"), text: $rtmpPath)
@@ -802,7 +802,7 @@ struct InputEditorSheet: View {
             if streamType.isSRT {
                 srtRecentList
                 srtLinkAdvice
-                NumberField("Latency", value: $latency, in: 20...8000, unit: "ms")
+                NumberField(LH("Latency"), value: $latency, in: 20...8000, unit: "ms")
                 SecureField(L("암호 문구"), text: $passphrase)
                 TextField(L("스트림 ID"), text: $streamID)
                 Text(streamType == .srtListener
@@ -849,13 +849,13 @@ struct InputEditorSheet: View {
     // MARK: Audio Input
 
     @ViewBuilder private var replaySection: some View {
-        Section("Instant Replay") {
+        Section(LH("Instant Replay")) {
             Picker(L("채널"), selection: Binding(get: { cfg.replayChannel }, set: { v in
                 cfg.replayChannel = v
-                if !nameEdited { cfg.name = v == 0 ? "Replay A" : "Replay B" }
+                if !nameEdited { cfg.name = v == 0 ? LH("Replay A") : LH("Replay B") }
             })) {
-                Text("Replay A").tag(0)
-                Text("Replay B").tag(1)
+                Text(LH("Replay A")).tag(0)
+                Text(LH("Replay B")).tag(1)
             }
             .pickerStyle(.segmented)
             Text(L("리플레이 채널 입력입니다. 녹화할 카메라, 화질, 저장 위치는 Replay 창(아래쪽 ⟲ 버튼)에서 정합니다. A·B 두 채널을 모두 추가하면 서로 다른 앵글을 동시에 재생할 수 있습니다."))

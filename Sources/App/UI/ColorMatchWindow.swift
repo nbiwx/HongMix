@@ -663,9 +663,9 @@ struct ColorMatchWindow: View {
                 }
                 Divider()
                 row(L("색온도 / 틴트"), a, g) { String(format: "%.0f / %.0f", $0.temperature, $0.tint) }
-                row("Gain RGB", a, g) { String(format: "%.2f  %.2f  %.2f", $0.gainR, $0.gainG, $0.gainB) }
-                row("Gamma RGB", a, g) { String(format: "%.2f  %.2f  %.2f", $0.gammaR, $0.gammaG, $0.gammaB) }
-                row("Lift", a, g) { String(format: "%.3f  %.3f  %.3f", $0.liftR, $0.liftG, $0.liftB) }
+                row(LH("Gain RGB"), a, g) { String(format: "%.2f  %.2f  %.2f", $0.gainR, $0.gainG, $0.gainB) }
+                row(LH("Gamma RGB"), a, g) { String(format: "%.2f  %.2f  %.2f", $0.gammaR, $0.gammaG, $0.gammaB) }
+                row(LH("Lift"), a, g) { String(format: "%.3f  %.3f  %.3f", $0.liftR, $0.liftG, $0.liftB) }
                 row(L("채도"), a, g) { String(format: "%.2f", $0.saturation) }
             }
             .font(BC.mono(12))

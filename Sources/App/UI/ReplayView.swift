@@ -76,7 +76,7 @@ struct ReplayView: View {
     private var header: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 1) {
-                Text("HONGMIX REPLAY").font(.system(size: 15, weight: .black, design: .rounded))
+                Text(LH("HONGMIX REPLAY")).font(.system(size: 15, weight: .black, design: .rounded))
                 Text(L("4-feed ISO · 프레임 정밀 TC")).font(.system(size: 9, weight: .medium)).foregroundColor(.secondary)
             }
             .fixedSize()
@@ -107,7 +107,7 @@ struct ReplayView: View {
             }
             Spacer()
             ReplayLive { _ in
-                timecodeReadout(label: "REC TC", value: replay.recordTimecode(), color: replay.recording ? .red : .secondary,
+                timecodeReadout(label: LH("REC TC"), value: replay.recordTimecode(), color: replay.recording ? .red : .secondary,
                                 sub: replay.recording ? "REC" : " ", subColor: .red)
                 timecodeReadout(label: L("SELECTED · TC / 녹화 시각"), value: replay.selectedTimecode(), color: Theme.preview,
                                 sub: replay.selectedClock(), subColor: ReplayColors.clock)
@@ -116,8 +116,8 @@ struct ReplayView: View {
             // 2.9.5: at most 25 redraws a second (was the frame rate: 60 SwiftUI updates a second at 59.94 for a
             // readout no one reads frame by frame); the frame field still shows the right frame at each redraw
             TimelineView(.periodic(from: .now, by: 1.0 / min(25, max(1, engine.format.fps)))) { context in
-                timecodeReadout(label: "SYSTEM TC", value: replay.systemTimecode(context.date), color: .green,
-                                sub: "REC START  \(replay.recordingStartText())", subColor: .secondary)
+                timecodeReadout(label: LH("SYSTEM TC"), value: replay.systemTimecode(context.date), color: .green,
+                                sub: LH("REC START") + "  \(replay.recordingStartText())", subColor: .secondary)
             }
             if let m = message {
                 Text(m).font(.caption).foregroundColor(.orange).lineLimit(2)
@@ -200,8 +200,8 @@ struct ReplayView: View {
         let deckColor = ReplayColors.deck[c]
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Text(c == 0 ? "DECK A" : "DECK B").font(.system(size: 13, weight: .heavy))
-                badge(ui.live ? "LIVE" : (ui.playing ? "PLAY" : "PAUSE"), ui.live ? Theme.program : (ui.playing ? Theme.live : Color.gray))
+                Text(c == 0 ? LH("DECK A") : LH("DECK B")).font(.system(size: 13, weight: .heavy))
+                badge(ui.live ? LH("LIVE") : (ui.playing ? LH("PLAY") : LH("PAUSE")), ui.live ? Theme.program : (ui.playing ? Theme.live : Color.gray))
                 badge("CAM \(ui.camera + 1)", ReplayColors.cam(ui.camera), dark: ui.camera == 1)
                 if !ui.smoothing.isEmpty {
                     badge(ui.smoothing, ui.smoothing.hasPrefix("AI") ? Color(red: 0.55, green: 0.3, blue: 0.9) : Color(white: 0.35))
@@ -244,7 +244,7 @@ struct ReplayView: View {
                     Text("→")
                     Text(replay.recordedClockTimecode(Int64(bounds.upperBound))).foregroundColor(.secondary)
                     Spacer()
-                    Text("LIVE").foregroundColor(Theme.program)
+                    Text(LH("LIVE")).foregroundColor(Theme.program)
                 }
                 .font(.system(size: 9, weight: .semibold, design: .monospaced))
                 .lineLimit(1).minimumScaleFactor(0.7)
@@ -254,13 +254,13 @@ struct ReplayView: View {
             }
             .help(L("녹화된 범위 (TC · 녹화 시각) — 드래그하여 원하는 시점으로 이동"))
             HStack(spacing: 10) {
-                Text("PLAY TC").font(.system(size: 8, weight: .bold)).foregroundColor(.secondary)
+                Text(LH("PLAY TC")).font(.system(size: 8, weight: .bold)).foregroundColor(.secondary)
                 Text(replay.timecode(ui.position)).font(.system(size: 14, weight: .semibold, design: .monospaced))
                 Text(L("녹화 시각")).font(.system(size: 8, weight: .bold)).foregroundColor(.secondary)
                 Text(replay.recordedClockTimecode(ui.position)).font(.system(size: 14, weight: .semibold, design: .monospaced))
                     .foregroundColor(ReplayColors.clock)
                 Spacer()
-                Text(ui.live ? "LIVE" : String(format: "LIVE − %.2fs", ui.behindLive))
+                Text(ui.live ? LH("LIVE") : String(format: LH("LIVE − %.2fs"), ui.behindLive))
                     .font(.system(size: 10, weight: .semibold).monospacedDigit())
                     .foregroundColor(ui.live ? Theme.program : .orange)
             }
@@ -274,7 +274,7 @@ struct ReplayView: View {
 
     private func burnText(_ ui: ReplayChannelUI) -> String {
         let clock = replay.recordedClockTimecode(ui.position)
-        return ui.live ? "CAM \(ui.camera + 1) · LIVE · \(clock)" : "CAM \(ui.camera + 1) · \(replay.timecode(ui.position)) · \(clock)"
+        return ui.live ? "CAM \(ui.camera + 1) · \(LH("LIVE")) · \(clock)" : "CAM \(ui.camera + 1) · \(replay.timecode(ui.position)) · \(clock)"
     }
 
     // MARK: Sources (CAM 1–4)
@@ -282,7 +282,7 @@ struct ReplayView: View {
     private var sources: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("REPLAY SOURCES").font(.system(size: 12, weight: .bold)).fixedSize()
+                Text(LH("REPLAY SOURCES")).font(.system(size: 12, weight: .bold)).fixedSize()
                 Spacer()
                 Text(L("클릭 / 1–4 키 = 선택한 덱 앵글 전환 · ▾ 에서 입력 선택 (입력 타일의 R 칩으로도 지정)"))
                     .font(.caption).foregroundColor(.secondary)
@@ -319,13 +319,13 @@ struct ReplayView: View {
             HStack(spacing: 5) {
                 badge("CAM \(k + 1)", ReplayColors.cam(k), dark: k == 1)
                 ForEach(decks, id: \.self) { d in
-                    Text(d == 0 ? "◀ DECK A" : "◀ DECK B").font(.system(size: 9, weight: .heavy)).foregroundColor(ReplayColors.deck[d])
+                    Text(d == 0 ? LH("◀ DECK A") : LH("◀ DECK B")).font(.system(size: 9, weight: .heavy)).foregroundColor(ReplayColors.deck[d])
                 }
                 Spacer()
                 if input == nil {
                     Text(L("○ 비어 있음")).font(.system(size: 9, weight: .semibold)).foregroundColor(.secondary)
                 } else if recordingSlot {
-                    Text("● REC").font(.system(size: 9, weight: .heavy)).foregroundColor(.red)
+                    Text(LH("● REC")).font(.system(size: 9, weight: .heavy)).foregroundColor(.red)
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.8)
@@ -440,15 +440,15 @@ struct ReplayView: View {
 
     private var marks: some View {
         HStack(spacing: 8) {
-            mbtn(replay.pendingIn != nil ? "IN UPDATE" : "SET IN", Theme.preview) { replay.markIn() }
+            mbtn(replay.pendingIn != nil ? LH("IN UPDATE") : LH("SET IN"), Theme.preview) { replay.markIn() }
                 .keyboardShortcut("i", modifiers: [])
-            mbtn("SET OUT / SAVE CLIP", Theme.preview) { replay.markOut() }
+            mbtn(LH("SET OUT / SAVE CLIP"), Theme.preview) { replay.markOut() }
                 .keyboardShortcut("o", modifiers: [])
             VStack(alignment: .leading, spacing: 1) {
                 if let i = replay.pendingIn {
                     (Text("IN  \(replay.timecode(i)) · ") + Text(replay.recordedClockTimecode(i)).foregroundColor(ReplayColors.clock))
                 } else {
-                    Text("IN  --:--:--:--")
+                    Text(LH("IN  --:--:--:--"))
                 }
                 Text("DUR \(replay.pendingDuration() ?? "--:--:--:--")")
             }
@@ -458,7 +458,7 @@ struct ReplayView: View {
             .padding(.horizontal, 8).frame(height: 30)
             .background(RoundedRectangle(cornerRadius: 4).fill(Color.black.opacity(0.7)))
             ForEach([5.0, 10.0, 20.0], id: \.self) { s in
-                mbtn(String(format: "QUICK %.0fs", s), Theme.button) { replay.markInOut(seconds: s) }
+                mbtn(String(format: LH("QUICK %.0fs"), s), Theme.button) { replay.markInOut(seconds: s) }
                     .help(Lf("지난 %@초를 이벤트로 저장", String(format: "%.0f", s)))
             }
             Divider().frame(height: 24)
@@ -512,9 +512,9 @@ struct ReplayView: View {
             HStack(spacing: 10) {
                 // KO: Korean headers (IN/OUT/TC stay as broadcast terms); EN: the uppercase deck style as before
                 Text(hdr("클립", "CLIP")).frame(width: 40, alignment: .leading)
-                Text("IN TC").frame(width: 92, alignment: .leading)
+                Text(LH("IN TC")).frame(width: 92, alignment: .leading)
                 Text(L("IN 시각")).frame(width: 92, alignment: .leading).foregroundColor(ReplayColors.clock)
-                Text("OUT TC").frame(width: 92, alignment: .leading)
+                Text(LH("OUT TC")).frame(width: 92, alignment: .leading)
                 Text(L("OUT 시각")).frame(width: 92, alignment: .leading).foregroundColor(ReplayColors.clock)
                 Text(hdr("길이", "DURATION")).frame(width: 62, alignment: .leading)
                 Text(hdr("앵글", "ANGLE")).frame(width: 112, alignment: .leading)

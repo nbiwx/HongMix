@@ -167,7 +167,7 @@ struct BusSourcesBar: View {
                         }
                         Button(L("미리보기")) { engine.setBusSource(b, .preview) }
                         if engine.me2 != nil { Button("ME 2") { engine.setBusSource(b, .me(2)) } }
-                        Section("MultiView") {
+                        Section(LH("MultiView")) {
                             ForEach(Array(engine.multiViews.enumerated()), id: \.element.id) { (k, mv) in
                                 Button(mv.name) { engine.setBusSource(b, engine.multiViewSource(k)) }
                             }
@@ -221,7 +221,7 @@ struct OutputRow: View {
             if case .input(let id) = src {
                 return engine.inputsUntracked.first { $0.id == id }.map { "\(engine.number(of: $0)). \($0.name)" } ?? L("입력 (없음)")
             }
-            if src == .program { return "Program" }
+            if src == .program { return LH("Program") }
             if let n = engine.multiViewName(src), !n.isEmpty { return n }
             return src.label
         }
@@ -331,13 +331,13 @@ struct OutputEditor: View {
     }
 
     @ViewBuilder var sourceItems: some View {
-            Section("Output 1–4") {
+            Section(LH("Output 1–4")) {
                 ForEach(1...4, id: \.self) { b in
                     Text(b == 1 ? L("Output 1 (프로그램)") : "Output \(b) — \(engine.busSources[b - 2].label)").tag("bus:\(b)")
                 }
             }
             Section(L("직접 선택")) {
-                Text("Preview").tag("src:preview")
+                Text(LH("Preview")).tag("src:preview")
                 Text(L("Clean (오버레이 없음)")).tag("src:clean")
                 if engine.me2 != nil || output.config.source == .me(2) { Text("ME 2").tag("src:me2") }
                 ForEach(Array(engine.multiViews.enumerated()), id: \.element.id) { k, mv in
@@ -369,7 +369,7 @@ struct OutputEditor: View {
                 }
                 Picker(L("오디오 버스"), selection: $output.config.audioBus) {
                     ForEach(AudioBus.all, id: \.self) { b in
-                        Text(b == "M" ? "Master" : "Bus \(b)").tag(b)
+                        Text(b == "M" ? LH("Master") : "Bus \(b)").tag(b)
                     }
                 }
                 if output.config.kind == .stream {
@@ -435,8 +435,8 @@ struct OutputEditor: View {
                         .foregroundColor(.secondary)
                     Picker(L("출력 방식"), selection: $output.config.deckLinkAlphaMode) {
                         Text(L("일반 영상 (알파 없음)")).tag("none")
-                        Text("Fill & Key — Straight").tag("straight")
-                        Text("Fill & Key — Premultiplied").tag("premultiplied")
+                        Text(LH("Fill & Key — Straight")).tag("straight")
+                        Text(LH("Fill & Key — Premultiplied")).tag("premultiplied")
                     }
                     .onChange(of: output.config.deckLinkAlphaMode) { _, mode in
                         output.config.deckLinkKey = mode != "none"
@@ -635,7 +635,7 @@ struct OutputEditor: View {
             HStack(spacing: 6) {
                 Group {
                     Text(L("트랙 1:")).foregroundColor(.secondary)
-                    Text(output.config.audioBus == "M" ? "Master" : "Bus \(output.config.audioBus)").fontWeight(.semibold)
+                    Text(output.config.audioBus == "M" ? LH("Master") : "Bus \(output.config.audioBus)").fontWeight(.semibold)
                     Text(L("· 추가 트랙:")).foregroundColor(.secondary)
                 }
                 .lineLimit(1).minimumScaleFactor(0.75)
@@ -651,7 +651,7 @@ struct OutputEditor: View {
             }
             if !output.config.extraBusIndices.isEmpty {
                 Text(Lf("파일에 오디오 트랙 %@개가 들어갑니다: 1 = %@, %@", "\(output.config.extraBusIndices.count + 1)",
-                        output.config.audioBus == "M" ? "Master" : output.config.audioBus,
+                        output.config.audioBus == "M" ? LH("Master") : output.config.audioBus,
                         output.config.extraBusIndices.enumerated().map { "\($0.offset + 2) = \(AudioBus.all[$0.element] == "M" ? "Master" : AudioBus.all[$0.element])" }.joined(separator: ", ")))
                     .font(.caption).foregroundColor(.secondary)
             } else {

@@ -163,7 +163,7 @@ struct InputPropertiesSheet: View {
                 ClockSettingsForm(settings: Binding(get: { clock.settings }, set: { clock.settings = $0 }))
                 Section { ClockTimerKeys(clock: clock) }
             }
-            Section("MultiCorder") {
+            Section(LH("MultiCorder")) {
                 Toggle(L("MultiCorder로 녹화 (입력별 ISO)"), isOn: $input.multiCorder)
             }
             if input.isLiveSource {
@@ -233,8 +233,8 @@ struct InputPropertiesSheet: View {
                     slider(L("부드러운 가장자리 (px)"), $input.adjust.keyFeather, 0...10, format: "%.0f", reset: 1)
                     slider(L("Spill 제거"), $input.adjust.keyDespill, 0...1, reset: 0.8)
                 } else {
-                    slider("Tolerance", $input.adjust.keyTolerance, 0...0.5, reset: 0.12)
-                    slider("Softness", $input.adjust.keySoftness, 0...0.3, reset: 0.08)
+                    slider(LH("Tolerance"), $input.adjust.keyTolerance, 0...0.5, reset: 0.12)
+                    slider(LH("Softness"), $input.adjust.keySoftness, 0...0.3, reset: 0.08)
                     slider(L("Spill 제거"), $input.adjust.keySpill, 0...1, reset: 0.5)
                 }
                 Toggle(L("매트 보기 (흑백: 흰색 = 보임)"), isOn: $showMatte)
@@ -433,11 +433,11 @@ struct InputPropertiesSheet: View {
                     ccRow(L("색상 (Hue°)"), $input.adjust.hue, -180...180, reset: 0)
                 }
             }
-            Section("Lift / Gamma / Gain") {
+            Section(LH("Lift / Gamma / Gain")) {
                 VStack(spacing: 2) {
-                    rgbRow("Gain", $input.adjust.gainR, $input.adjust.gainG, $input.adjust.gainB, 0...2, reset: 1)
-                    rgbRow("Gamma", $input.adjust.gammaR, $input.adjust.gammaG, $input.adjust.gammaB, 0.2...3, reset: 1)
-                    rgbRow("Lift", $input.adjust.liftR, $input.adjust.liftG, $input.adjust.liftB, -0.5...0.5, reset: 0)
+                    rgbRow(LH("Gain"), $input.adjust.gainR, $input.adjust.gainG, $input.adjust.gainB, 0...2, reset: 1)
+                    rgbRow(LH("Gamma"), $input.adjust.gammaR, $input.adjust.gammaG, $input.adjust.gammaB, 0.2...3, reset: 1)
+                    rgbRow(LH("Lift"), $input.adjust.liftR, $input.adjust.liftG, $input.adjust.liftB, -0.5...0.5, reset: 0)
                     HStack {
                         Text(L("Gain = 밝은 영역, Gamma = 중간, Lift = 어두운 영역 (R · G · B)"))
                             .font(.caption).foregroundColor(.secondary)
@@ -543,13 +543,13 @@ struct InputPropertiesSheet: View {
                     Toggle(L("입력 목록에 표시 안 함"), isOn: $input.hiddenInInputs)
                 }
             }
-            Section("EQ") {
+            Section(LH("EQ")) {
                 Toggle(L("EQ 사용"), isOn: $input.audioFX.eqOn)
                 let simple = input.audioFX.eq.simpleCompatible
                 Group {
-                    slider("Low (100Hz) dB", $input.audioFX.eqLow, -15...15, format: "%.1f", reset: 0)
-                    slider("Mid (1kHz) dB", $input.audioFX.eqMid, -15...15, format: "%.1f", reset: 0)
-                    slider("High (8kHz) dB", $input.audioFX.eqHigh, -15...15, format: "%.1f", reset: 0)
+                    slider(LH("Low (100Hz) dB"), $input.audioFX.eqLow, -15...15, format: "%.1f", reset: 0)
+                    slider(LH("Mid (1kHz) dB"), $input.audioFX.eqMid, -15...15, format: "%.1f", reset: 0)
+                    slider(LH("High (8kHz) dB"), $input.audioFX.eqHigh, -15...15, format: "%.1f", reset: 0)
                 }
                 .disabled(!simple)
                 HStack {
@@ -564,10 +564,10 @@ struct InputPropertiesSheet: View {
             }
             Section(L("컴프레서 / 노이즈 게이트")) {
                 Toggle(L("컴프레서"), isOn: $input.audioFX.compOn)
-                slider("Threshold dB", $input.audioFX.compThreshold, -60...0, format: "%.0f", reset: -18)
-                slider("Ratio", $input.audioFX.compRatio, 1...20, format: "%.1f:1", reset: 4)
+                slider(LH("Threshold dB"), $input.audioFX.compThreshold, -60...0, format: "%.0f", reset: -18)
+                slider(LH("Ratio"), $input.audioFX.compRatio, 1...20, format: "%.1f:1", reset: 4)
                 Toggle(L("노이즈 게이트"), isOn: $input.audioFX.gateOn)
-                slider("Gate Threshold dB", $input.audioFX.gateThreshold, (-90)...(-10), format: "%.0f", reset: -50)
+                slider(LH("Gate Threshold dB"), $input.audioFX.gateThreshold, (-90)...(-10), format: "%.0f", reset: -50)
             }
             DuckingSection(input: input)
             Section(L("버스 라우팅")) {

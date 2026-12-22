@@ -148,11 +148,11 @@ struct CCUSonyPanel: View {
 
     private func exposure(_ p: [SonyParam: SonyLink.Prop]) -> some View {
         ccuSection(L("노출")) {
-            if let m = p[.exposureMode] { modePicker("Mode", .exposureMode, m) }
+            if let m = p[.exposureMode] { modePicker(LH("Mode"), .exposureMode, m) }
             HStack(alignment: .top, spacing: 18) {
-                knob("Iris", .iris, p)
-                knob("ISO", .iso, p)
-                knob("Shutter", .shutter, p)
+                knob(LH("Iris"), .iris, p)
+                knob(LH("ISO"), .iso, p)
+                knob(LH("Shutter"), .shutter, p)
             }
             .frame(maxWidth: .infinity)
         }
@@ -160,10 +160,10 @@ struct CCUSonyPanel: View {
 
     private func whiteBalance(_ p: [SonyParam: SonyLink.Prop]) -> some View {
         ccuSection(L("화이트밸런스")) {
-            if let m = p[.whiteBalance] { modePicker("WB", .whiteBalance, m) }
+            if let m = p[.whiteBalance] { modePicker(LH("WB"), .whiteBalance, m) }
             HStack(alignment: .top, spacing: 18) {
-                if p[.whiteBalance]?.current == 0x100 { knob("Kelvin", .kelvin, p) }
-                knob("Tint", .tint, p)
+                if p[.whiteBalance]?.current == 0x100 { knob(LH("Kelvin"), .kelvin, p) }
+                knob(LH("Tint"), .tint, p)
                 VStack(spacing: 8) {
                     PTZHWLabel("AWB")
                     Button { sony.awbPush(camera: input.id) } label: { Text(L("원푸시")).frame(width: 64, height: 40) }

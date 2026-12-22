@@ -28,8 +28,8 @@ struct CaptionsSheet: View {
                     ForEach(CaptionEngine.targets, id: \.0) { Text(L($0.1)).tag($0.0) }
                 }
                 Picker(L("듣는 오디오"), selection: $captions.settings.bus) {
-                    Text("Master").tag(0)
-                    ForEach(1..<AudioMixer.busCount, id: \.self) { b in Text("Bus " + AudioBus.all[b]).tag(b) }
+                    Text(LH("Master")).tag(0)
+                    ForEach(1..<AudioMixer.busCount, id: \.self) { b in Text(LH("Bus ") + AudioBus.all[b]).tag(b) }
                 }
                 Toggle(L("SRT 자막 파일 저장 (~/Movies/HongMix)"), isOn: $captions.settings.saveSRT)
                     .disabled(captions.running)

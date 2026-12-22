@@ -3385,7 +3385,7 @@ final class SwitcherEngine {
                     if let c = scopeLabels[sp], c.k == k, c.name == name {
                         t.label = c.label
                     } else {
-                        let what = sp.target == "program" ? "PROGRAM" : sp.target == "preview" ? "PREVIEW"
+                        let what = sp.target == "program" ? LH("PROGRAM") : sp.target == "preview" ? LH("PREVIEW")
                             : k.map { "\($0 + 1)  \(ins[$0].nameSnapshot)" } ?? "—"
                         let label = sp.scopeName + "  " + what
                         if scopeLabels.count > 64 { scopeLabels.removeAll() }
@@ -3394,7 +3394,7 @@ final class SwitcherEngine {
                     }
                 case .audio:
                     t = TileSpec(buffer: ex.audioPanel(engine: self), params: LayerParams(), rect: r)
-                    t.label = "AUDIO"
+                    t.label = LH("AUDIO")
                 }
                 t.borderColor = gray
                 if let own = mv.customLabel(idx) { t.label = own }

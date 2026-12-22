@@ -37,7 +37,7 @@ struct PTZControlWindow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("PTZ Control").font(.headline)
+                Text(LH("PTZ Control")).font(.headline)
                 Spacer()
                 Picker("", selection: Binding(get: { current?.id.uuidString ?? "" }, set: { selectedID = $0 })) {
                     if cameras.isEmpty && virtuals.isEmpty { Text(L("PTZ로 쓸 수 있는 입력 없음")).tag("") }

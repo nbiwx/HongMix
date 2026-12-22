@@ -132,7 +132,7 @@ struct MultiViewEditor: View {
         .help(L("화면 안 이름표의 자리: 왼쪽 아래(기본) 또는 가운데 아래"))
         Picker("", selection: mv.simpleLabels) {
             Text(L("입력 이름 포함")).tag(false)
-            Text("PREVIEW · PROGRAM").tag(true)
+            Text(LH("PREVIEW · PROGRAM")).tag(true)
         }
         .pickerStyle(.segmented).labelsHidden().fixedSize()
         .help(L("자동 이름: 'PREVIEW 카메라 이름' · 'OUTPUT' 또는 간단히 'PREVIEW' · 'PROGRAM'. 칸마다 직접 쓴 이름이 우선합니다"))
@@ -293,11 +293,11 @@ private struct CellCanvas: View {
             if let sp = config.special(k) { return config.customLabel(k) ?? specialName(sp) }
             let isAuto = config.slot(k) == .auto
             switch targets[k] {
-            case .preview: return config.customLabel(k) ?? "PREVIEW"
-            case .program: return config.customLabel(k) ?? (config.simpleLabels ? "PROGRAM" : "OUTPUT")
-            case .talent: return config.customLabel(k) ?? "TALENT"
-            case .me2: return config.customLabel(k) ?? "ME 2 PGM"
-            case .me2Preview: return config.customLabel(k) ?? "ME 2 PVW"
+            case .preview: return config.customLabel(k) ?? LH("PREVIEW")
+            case .program: return config.customLabel(k) ?? (config.simpleLabels ? LH("PROGRAM") : LH("OUTPUT"))
+            case .talent: return config.customLabel(k) ?? LH("TALENT")
+            case .me2: return config.customLabel(k) ?? LH("ME 2 PGM")
+            case .me2Preview: return config.customLabel(k) ?? LH("ME 2 PVW")
             case .empty, .auto: return isAuto ? L("자동 (입력 없음)") : L("비어 있음")
             case .input(let id):
                 guard let i = engine.input(withID: id) else { return L("입력 (없음)") }
@@ -321,8 +321,8 @@ private struct CellCanvas: View {
     }
     private func targetTitle(_ t: String) -> String {
         switch t {
-        case "program": return "Program"
-        case "preview": return "Preview"
+        case "program": return LH("Program")
+        case "preview": return LH("Preview")
         default:
             guard let i = UUID(uuidString: t).flatMap({ engine.input(withID: $0) }) else { return L("입력 (없음)") }
             return "\(engine.number(of: i)). \(i.name)"
@@ -401,11 +401,11 @@ private struct CellCanvas: View {
                 Divider().padding(.vertical, 3)
                 Text(L("보여줄 화면")).font(.system(size: 10, weight: .bold)).foregroundColor(.secondary)
                 choice(L("자동 (입력 순서대로)"), i, .auto)
-                choice("Preview", i, .preview)
-                choice("Program", i, .program)
-                choice("Talent Display", i, .talent)
-                if engine.me2 != nil || config.slot(i) == .me2 { choice("ME 2 Program", i, .me2) }
-                if engine.me2 != nil || config.slot(i) == .me2Preview { choice("ME 2 Preview", i, .me2Preview) }
+                choice(LH("Preview"), i, .preview)
+                choice(LH("Program"), i, .program)
+                choice(LH("Talent Display"), i, .talent)
+                if engine.me2 != nil || config.slot(i) == .me2 { choice(LH("ME 2 Program"), i, .me2) }
+                if engine.me2 != nil || config.slot(i) == .me2Preview { choice(LH("ME 2 Preview"), i, .me2Preview) }
                 Divider().padding(.vertical, 3)
                 Text(L("스코프 · 오디오")).font(.system(size: 10, weight: .bold)).foregroundColor(.secondary)
                 ForEach(MultiViewSpecial.Scope.allCases, id: \.self) { sc in
@@ -416,8 +416,8 @@ private struct CellCanvas: View {
                     Picker(L("볼 화면"), selection: Binding(get: { cur.target }, set: { t in
                         var v = config; var n = cur; n.target = t; v.setSpecial(n, at: i); config = v
                     })) {
-                        Text("Program").tag("program")
-                        Text("Preview").tag("preview")
+                        Text(LH("Program")).tag("program")
+                        Text(LH("Preview")).tag("preview")
                         ForEach(engine.inputs) { inp in Text("\(engine.number(of: inp)). \(inp.name)").tag(inp.id.uuidString) }
                     }
                     .padding(.leading, 22)

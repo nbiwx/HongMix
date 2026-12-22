@@ -295,10 +295,10 @@ struct ScopesView: View {
 
     private var sourceName: String {
         switch scopes.source {
-        case .output: return "Output (Program)"
-        case .preview: return "Preview"
+        case .output: return LH("Output (Program)")
+        case .preview: return LH("Preview")
         case .input(let id):
-            guard let i = engine.input(withID: id) else { return "Output (Program)" }
+            guard let i = engine.input(withID: id) else { return LH("Output (Program)") }
             return "\(engine.number(of: i)). \(i.name)"
         }
     }
@@ -320,7 +320,7 @@ struct ScopesView: View {
     private var toolbar: some View {
         HStack(spacing: 12) {
             Menu {
-                Button("Output (Program)") { scopes.source = .output }
+                Button(LH("Output (Program)")) { scopes.source = .output }
                 Button(L("미리보기")) { scopes.source = .preview }
                 if !engine.inputs.isEmpty {
                     Divider()

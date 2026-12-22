@@ -75,21 +75,21 @@ struct HongMixApp: App {
         }
         .commands { AppMenuCommands(engine: engine) }   // 3.0.1: its own Commands, so it follows a language switch
 
-        Window("Rundown", id: "rundown") {
+        Window(LH("Rundown"), id: "rundown") {
             RundownView(rundown: engine.rundown)
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 1120, height: 680)
-        Window("Replay", id: "replay") {
+        Window(LH("Replay"), id: "replay") {
             ReplayView()
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 1200, height: 860)
-        Window("Scopes", id: "scopes") {
+        Window(LH("Scopes"), id: "scopes") {
             ScopesView()
                 .id(language + skin + look)
                 .environment(engine)
@@ -97,14 +97,14 @@ struct HongMixApp: App {
         }
         .defaultSize(width: 960, height: 560)
         // extra Scopes windows (the "+" in a Scopes window), each with its own source — several cameras at once
-        WindowGroup("Scopes", id: "scopes-extra") {
+        WindowGroup(LH("Scopes"), id: "scopes-extra") {
             ScopesView(extra: true)
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 960, height: 560)
-        Window("Remote Studio", id: "remotestudio") {
+        Window(LH("Remote Studio"), id: "remotestudio") {
             RemoteLinkWindow()
                 .id(language + skin + look)
                 .environment(engine)
@@ -158,7 +158,7 @@ struct HongMixApp: App {
         }
         .defaultSize(width: 940, height: 980)
         // 3.0.0: Virtual PTZ (Tools › Virtual PTZ)
-        Window("Virtual PTZ", id: "virtualptz") {
+        Window(LH("Virtual PTZ"), id: "virtualptz") {
             VirtualPTZWindow()
                 .id(language + skin + look)
                 .environment(engine)
@@ -179,56 +179,56 @@ struct HongMixApp: App {
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 560, height: 600)
-        Window("Data Sources", id: "datasources") {
+        Window(LH("Data Sources"), id: "datasources") {
             DataSourcesSheet(manager: engine.dataSources)
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 900, height: 470)
-        Window("Scripts", id: "scripts") {
+        Window(LH("Scripts"), id: "scripts") {
             ScriptsWindow()
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 860, height: 560)
-        Window("Audio Mixer", id: "audiomixer") {
+        Window(LH("Audio Mixer"), id: "audiomixer") {
             AudioMixerWindow()
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 520, height: 640)
-        Window("Teleprompter", id: "prompter") {
+        Window(LH("Teleprompter"), id: "prompter") {
             PrompterWindow()
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 1200, height: 760)
-        Window("Talent Cue", id: "talentcue") {
+        Window(LH("Talent Cue"), id: "talentcue") {
             TalentCueWindow()
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 1100, height: 720)
-        Window("Audio Player", id: "audioplayer") {
+        Window(LH("Audio Player"), id: "audioplayer") {
             AudioPlayerWindow()
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 520, height: 600)
-        Window("Video Cue", id: "videocue") {
+        Window(LH("Video Cue"), id: "videocue") {
             VideoCueWindow()
                 .id(language + skin + look)
                 .environment(engine)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 1100, height: 700)
-        Window("Camera Control", id: "ccu") {
+        Window(LH("Camera Control"), id: "ccu") {
             CCUWindow()
                 .id(language + skin + look)
                 .environment(engine)
@@ -242,7 +242,7 @@ struct HongMixApp: App {
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 1280, height: 780)
-        Window("MultiLayouts", id: "multilayouts") {
+        Window(LH("MultiLayouts"), id: "multilayouts") {
             MultiLayoutWindow()
                 .id(language + skin + look)
                 .environment(engine)
@@ -257,7 +257,7 @@ struct HongMixApp: App {
         }
         .defaultSize(width: 720, height: 680)
         .commandsRemoved()
-        Window("ToolViewer", id: "toolviewer") {
+        Window(LH("ToolViewer"), id: "toolviewer") {
             ToolViewer()
                 .id(language + skin + look)
                 .environment(engine)
@@ -265,7 +265,7 @@ struct HongMixApp: App {
         }
         .defaultSize(width: 1920, height: 1080)
         .commandsRemoved()       // only in Window › Tools (option, off by default): the Window menu stays as it was
-        Window("Remote Guests", id: "videocall") {
+        Window(LH("Remote Guests"), id: "videocall") {
             GuestCallWindow()
                 .id(language + skin + look)
                 .environment(engine)
@@ -273,7 +273,7 @@ struct HongMixApp: App {
         }
         .defaultSize(width: 1180, height: 720)
         .commandsRemoved()       // opened from its button below the switcher, shown only with the option on
-        Window("MultiView", id: "multiview") {
+        Window(LH("MultiView"), id: "multiview") {
             MultiViewEditor()
                 .id(language + skin + look)
                 .environment(engine)
@@ -288,7 +288,7 @@ struct HongMixApp: App {
         }
         .defaultSize(width: 980, height: 620)
         .commandsRemoved()       // opened from a strip's EQ settings (it shows that strip)
-        Window("PTZ Control", id: "ptz") {
+        Window(LH("PTZ Control"), id: "ptz") {
             PTZControlWindow()
                 .id(language + skin + look)
                 .environment(engine)
@@ -330,12 +330,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         "statistics": "통계 및 모니터링", "titledesk": "H 타이틀 데스크", "features": "기능 켜기",
     ]
 
+    /// 3.0.1-zh: windows declared with a hard-coded English title (Window("Rundown", …)).
+    /// Chinese comes from Resources/zh-hardcoded.json via LH(), so the title follows a live language switch.
+    static let hardcodedWindowTitles: [String: String] = [
+        "rundown": "Rundown", "replay": "Replay", "scopes": "Scopes", "scopes-extra": "Scopes",
+        "remotestudio": "Remote Studio", "me2": "ME 2", "virtualptz": "Virtual PTZ",
+        "datasources": "Data Sources", "scripts": "Scripts", "audiomixer": "Audio Mixer",
+        "prompter": "Teleprompter", "talentcue": "Talent Cue", "audioplayer": "Audio Player",
+        "videocue": "Video Cue", "ccu": "Camera Control", "multilayouts": "MultiLayouts",
+        "toolviewer": "ToolViewer", "videocall": "Remote Guests", "multiview": "MultiView",
+        "ptz": "PTZ Control",
+    ]
+
     @MainActor static func retitleWindows() {
         for w in NSApp.windows {
             guard let raw = w.identifier?.rawValue else { continue }
             // SwiftUI names scene windows "<id>-AppWindow-<n>"
             let id = raw.components(separatedBy: "-AppWindow").first ?? raw
             if let key = translatedWindowTitles[id] { w.title = L(key) }
+            else if let key = hardcodedWindowTitles[id] { w.title = LH(key) }
         }
     }
 
@@ -1113,7 +1126,7 @@ struct ToolsCommands: Commands {
         let _ = language
         // its own menu next to Window (only with the option on)
         if on {
-            CommandMenu("Tools") { ToolsMenuItems() }
+            CommandMenu(LH("Tools")) { ToolsMenuItems() }
         }
     }
 }
@@ -1127,32 +1140,32 @@ private struct ToolsMenuItems: View {
     var body: some View {
         Button(L("기능 켜기…")) { openWindow(id: "features") }
         Divider()
-        Button("ToolViewer") { openWindow(id: "toolviewer") }
+        Button(LH("ToolViewer")) { openWindow(id: "toolviewer") }
             .keyboardShortcut("t", modifiers: [.command, .shift])
         Divider()
-        Button("Rundown") { openWindow(id: "rundown") }
-        Button("Data Sources") { openWindow(id: "datasources") }
-        Button("Audio Mixer") { openWindow(id: "audiomixer") }
-        Button("Replay") { openWindow(id: "replay") }
-        Button("Scopes") { openWindow(id: "scopes") }
-        Button("PTZ") { openWindow(id: "ptz") }
-        Button("Virtual PTZ") { openWindow(id: "virtualptz") }
-        Button("MultiView") { openWindow(id: "multiview") }
+        Button(LH("Rundown")) { openWindow(id: "rundown") }
+        Button(LH("Data Sources")) { openWindow(id: "datasources") }
+        Button(LH("Audio Mixer")) { openWindow(id: "audiomixer") }
+        Button(LH("Replay")) { openWindow(id: "replay") }
+        Button(LH("Scopes")) { openWindow(id: "scopes") }
+        Button(LH("PTZ")) { openWindow(id: "ptz") }
+        Button(LH("Virtual PTZ")) { openWindow(id: "virtualptz") }
+        Button(LH("MultiView")) { openWindow(id: "multiview") }
         Divider()
-        if remoteGuests { Button("Remote Guests") { openWindow(id: "videocall") } }
-        Button("Talent Cue") { openWindow(id: "talentcue") }
+        if remoteGuests { Button(LH("Remote Guests")) { openWindow(id: "videocall") } }
+        Button(LH("Talent Cue")) { openWindow(id: "talentcue") }
         Button("ME 2") { openWindow(id: "me2") }
             .keyboardShortcut("2", modifiers: [.command, .option])      // the only ME 2 default key
-        Button("Remote Studio") { openWindow(id: "remotestudio") }
-        Button("Teleprompter") { openWindow(id: "prompter") }
+        Button(LH("Remote Studio")) { openWindow(id: "remotestudio") }
+        Button(LH("Teleprompter")) { openWindow(id: "prompter") }
         if videohub { Button("Videohub") { openWindow(id: "videohub") } }
         if hyperdeck { Button("HyperDeck") { openWindow(id: "hyperdeck") } }
-        Button("Scripts") { openWindow(id: "scripts") }
-        Button("Video Cue") { openWindow(id: "videocue") }
-        Button("Audio Player") { openWindow(id: "audioplayer") }
-        Button("Camera Control") { openWindow(id: "ccu") }
+        Button(LH("Scripts")) { openWindow(id: "scripts") }
+        Button(LH("Video Cue")) { openWindow(id: "videocue") }
+        Button(LH("Audio Player")) { openWindow(id: "audioplayer") }
+        Button(LH("Camera Control")) { openWindow(id: "ccu") }
         Button(L("H 타이틀 데스크")) { openWindow(id: "titledesk") }
-        Button("MultiLayouts") { openWindow(id: "multilayouts") }
+        Button(LH("MultiLayouts")) { openWindow(id: "multilayouts") }
         Divider()
         Button(L("통계 및 모니터링")) { openWindow(id: "statistics") }
         Button(L("A/V 싱크 측정…")) { openWindow(id: "avsync") }

@@ -83,7 +83,7 @@ struct GuestCallWindow: View {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(invite.absoluteString, forType: .string)
                     }.cueKey()
-                    Button("QR") { showQR = true }.cueKey()
+                    Button(LH("QR")) { showQR = true }.cueKey()
                         .popover(isPresented: $showQR) { QRInvite(url: invite, name: inviteName) }
                 }
                 .help(L("이름을 적으면 그 이름이 미리 채워진 링크가 됩니다. QR은 휴대폰으로 스캔해 바로 들어올 수 있습니다."))
@@ -129,8 +129,8 @@ struct GuestCallWindow: View {
                 HStack(spacing: 8) {
                     Text(L("게스트에게")).frame(width: 90, alignment: .leading)
                     Picker(L("화면"), selection: Binding(get: { r.returnVideo }, set: { gc.setReturn(video: $0) })) {
-                        Text("Program").tag("program")
-                        Text("Preview").tag("preview")
+                        Text(LH("Program")).tag("program")
+                        Text(LH("Preview")).tag("preview")
                         ForEach(engine.inputs.filter { $0.config.kind != .videoCall }, id: \.id) { i in
                             Text(i.name).tag("input:" + i.id.uuidString)
                         }
@@ -138,9 +138,9 @@ struct GuestCallWindow: View {
                     .frame(width: 230)
                     Picker(L("소리"), selection: Binding(get: { r.returnAudio }, set: { gc.setReturn(audio: $0) })) {
                         Text(L("믹스 마이너스 (게스트 제외)")).tag("minus")
-                        Text("Master").tag("bus:0")
+                        Text(LH("Master")).tag("bus:0")
                         ForEach(1..<AudioMixer.busCount, id: \.self) { b in
-                            Text("Bus " + String(UnicodeScalar(UInt8(64 + b)))).tag("bus:\(b)")
+                            Text(LH("Bus ") + String(UnicodeScalar(UInt8(64 + b)))).tag("bus:\(b)")
                         }
                         Text(L("소리 없음")).tag("off")
                     }
@@ -260,7 +260,7 @@ struct GuestCallWindow: View {
                 .frame(width: 120)
             }
             Button { gc.setLive(g.streamID, !g.live) } label: {
-                Text("LIVE").font(.system(size: 11, weight: .heavy)).frame(width: 40)
+                Text(LH("LIVE")).font(.system(size: 11, weight: .heavy)).frame(width: 40)
                     .foregroundColor(g.live ? .white : .secondary)
             }
             .cueKey(g.live ? Theme.live : nil, prominent: true, cleanTint: g.live ? Theme.live : nil)

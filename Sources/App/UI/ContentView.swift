@@ -57,7 +57,7 @@ enum AppLook {
 enum AppSkin: String, CaseIterable, Identifiable {
     case mono, classic
     var id: String { rawValue }
-    var title: String { self == .mono ? "Black & White" : L("기본") }
+    var title: String { self == .mono ? LH("Black & White") : L("기본") }
     static let defaultsKey = "appSkin"
     /// Cached: Theme colours read this many times per redraw. Refreshed when the skin changes.
     private static var cached: AppSkin?
@@ -398,7 +398,7 @@ struct ContentView: View {
                         let pslot = engine.previewSlot
                         let eng = engine
                         // vMix Preview shows the input as it will appear (Position/crop applied)
-                        MonitorPane(title: "Preview", color: Theme.preview, input: pvw,
+                        MonitorPane(title: LH("Preview"), color: Theme.preview, input: pvw,
                                     editLayers: { pvw.map { [EditableLayer(input: $0, label: $0.name)] } ?? [] }) {
                             // read by the display thread: composed frame when repositioned, else the input itself
                             hasPvw ? (eng.previewComposed ? pslot.latest() : pvw?.currentFrame()) : nil
@@ -407,7 +407,7 @@ struct ContentView: View {
                         TransitionColumn()
                             .frame(width: SwitcherLayout.transitionWidth, height: lay.topHeight)
                             .padding(.horizontal, SwitcherLayout.transitionInset)
-                        MonitorPane(title: "Output", color: Theme.program, input: engine.input(withID: engine.programID),
+                        MonitorPane(title: LH("Output"), color: Theme.program, input: engine.input(withID: engine.programID),
                                     editLayers: { engine.outputEditLayers() }) {
                             engine.programSlot.latest()
                         }
@@ -597,7 +597,7 @@ struct TopBar: View {
                 OnAirChip()
             }
             if engine.ftbOn {
-                Text("FTB")
+                Text(LH("FTB"))
                     .font(.system(size: 11, weight: .heavy))
                     .padding(.horizontal, 6)
                     .background(Theme.live)
@@ -630,7 +630,7 @@ struct OnAirChip: View {
             let connected = !showsConnection || streams.contains { $0.state == Int32(MC_STATE_RUNNING) }
             let since = streams.compactMap { $0.liveSince }.min()
             let t = since.map { Int(ctx.date.timeIntervalSince($0)) } ?? 0
-            let label = connected ? "ON AIR" : L("연결 안 됨").uppercased()
+            let label = connected ? LH("ON AIR") : L("연결 안 됨").uppercased()
             let color = connected ? Color(red: 1, green: 0.42, blue: 0.38) : Color.orange
             Text(String(format: "● %@ %02d:%02d:%02d", label, t / 3600, (t / 60) % 60, t % 60))
                 .font(.system(size: 11, weight: .bold).monospacedDigit())
@@ -651,13 +651,13 @@ struct EngineStatsChips: View {
         let budget = engine.format.frameDuration * 1000
         HStack(spacing: 14) {
             StatusChip(label: "FPS", value: CanvasFormat.rateLabel(engine.format.fps))
-            StatusChip(label: "Render", value: String(format: "%.1f ms", engine.renderMs),
+            StatusChip(label: LH("Render"), value: String(format: "%.1f ms", engine.renderMs),
                        warn: engine.renderMs > budget * 0.8)
                 .help(String(format: L("1초 평균 %.1f ms · 최대 %.1f ms (프레임 예산 %.1f ms)"),
                              engine.renderMs, engine.renderMsPeak, budget))
-            StatusChip(label: "Max", value: String(format: "%.1f ms", engine.renderMsPeak),
+            StatusChip(label: LH("Max"), value: String(format: "%.1f ms", engine.renderMsPeak),
                        warn: engine.renderMsPeak > budget)
-            StatusChip(label: "Drop", value: "\(engine.droppedTicks)", warn: engine.droppedTicks > 0)
+            StatusChip(label: LH("Drop"), value: "\(engine.droppedTicks)", warn: engine.droppedTicks > 0)
                 .onTapGesture { engine.resetDrops() }
                 .help(L("렌더러가 늦어 건너뛴 프레임 수 (앱 시작 이후 누적). 클릭하면 0으로."))
             SystemLoadChips()
@@ -745,7 +745,7 @@ struct MonitorPane: View {
             HStack(spacing: 6) {
                 if mono {
                     Circle().fill(color).frame(width: 7, height: 7)
-                    Text(title == "Output" ? "PROGRAM" : title.uppercased())
+                    Text(title == "Output" ? LH("PROGRAM") : title.uppercased())
                         .font(.system(size: 11, weight: .bold)).tracking(0.6)
                     Text(input.map { "· \($0.name)" } ?? "")
                         .font(.system(size: 11, weight: .medium))
@@ -1024,7 +1024,7 @@ struct BottomBar: View {
             Button {
                 sheet = SheetRequest(kind: .media, editing: nil)
             } label: {
-                Text("Add Input")
+                Text(LH("Add Input"))
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(.white)
                     .padding(.horizontal, 14)
@@ -1037,16 +1037,16 @@ struct BottomBar: View {
             .keyboardShortcut("i", modifiers: [.command])
             .help(L("입력 추가 (⌘I)"))
 
-            OutputBarButton(title: "Record", kind: .record, outputsSheet: $outputsSheet)
-            OutputBarButton(title: "External", kind: .ndi, alsoKind: .decklink, outputsSheet: $outputsSheet)
-            OutputBarButton(title: "Stream", kind: .stream, outputsSheet: $outputsSheet)
+            OutputBarButton(title: LH("Record"), kind: .record, outputsSheet: $outputsSheet)
+            OutputBarButton(title: LH("External"), kind: .ndi, alsoKind: .decklink, outputsSheet: $outputsSheet)
+            OutputBarButton(title: LH("Stream"), kind: .stream, outputsSheet: $outputsSheet)
             FullscreenBarButton()
-            ToolBarWindowButton(title: "Replay", symbol: "gobackward", windowID: "replay",
+            ToolBarWindowButton(title: LH("Replay"), symbol: "gobackward", windowID: "replay",
                                 help: L("Instant Replay — 녹화 · 마크 · 슬로모션 재생"))
-            ToolBarWindowButton(title: "Scopes", symbol: "waveform.path.ecg", windowID: "scopes",
+            ToolBarWindowButton(title: LH("Scopes"), symbol: "waveform.path.ecg", windowID: "scopes",
                                 help: L("스코프 — 파형 · 벡터스코프 · 히스토그램"))
             // 2.9.5 (승훈): PTZ, Talent Cue, Video Cue, MultiLayouts, Remote Guests moved into Tools
-            ToolBarWindowButton(title: "MultiView", symbol: "rectangle.split.3x3", windowID: "multiview",
+            ToolBarWindowButton(title: LH("MultiView"), symbol: "rectangle.split.3x3", windowID: "multiview",
                                 help: L("MultiView — 레이아웃 · 칸마다 화면 선택 · 여러 개 만들어 모니터에 보내기"))
             Spacer()
             // 2.9.6 (승훈): Audio Mixer toggle and ⋯ Tools sit at the right end of the bar
@@ -1070,13 +1070,13 @@ struct BottomBar: View {
                 Button(L("MultiCorder 설정…")) { utilitySheet = .multiCorder }
                 Button(L("모든 출력 보기…")) { utilitySheet = .allOutputs }
                 Divider()
-                Button("PTZ") { openWindow(id: "ptz") }
-                Button("Camera Control (CCU)") { openWindow(id: "ccu") }
-                Button("Talent Cue") { openWindow(id: "talentcue") }
-                Button("Video Cue") { openWindow(id: "videocue") }
+                Button(LH("PTZ")) { openWindow(id: "ptz") }
+                Button(LH("Camera Control (CCU)")) { openWindow(id: "ccu") }
+                Button(LH("Talent Cue")) { openWindow(id: "talentcue") }
+                Button(LH("Video Cue")) { openWindow(id: "videocue") }
                 Button(L("H 타이틀 데스크")) { openWindow(id: "titledesk") }
-                Button("MultiLayouts") { openWindow(id: "multilayouts") }
-                if remoteGuests { Button("Remote Guests") { openWindow(id: "videocall") } }
+                Button(LH("MultiLayouts")) { openWindow(id: "multilayouts") }
+                if remoteGuests { Button(LH("Remote Guests")) { openWindow(id: "videocall") } }
                 Divider()
                 ToolWindowToggles()     // 2.9.4 v2: AUX / audio matrix / colour match / Stinger (✓ = open)
                 Divider()
@@ -1171,7 +1171,7 @@ struct OutputBarButton: View {
 
     /// Monochrome: capsule with live status — "● REC 00:12:31 · 30.0 Mb/s".
     @ViewBuilder private func monoLabel(on: Bool, error: Bool) -> some View {
-        let short: String = kind == .record ? "REC" : (kind == .stream ? "STREAM" : title.uppercased())
+        let short: String = kind == .record ? LH("REC") : (kind == .stream ? LH("STREAM") : title.uppercased())
         let running = engine.outputs.filter { kinds.contains($0.config.kind) && $0.running }
         if !on {
             // idle: no 1 s timer
@@ -1237,7 +1237,7 @@ struct OutputBarButton: View {
                 }
             } label: {
                 if disconnected {
-                    BlinkingOrangeLabel(text: AppSkin.isMono ? "● STREAM" : title, mono: AppSkin.isMono)
+                    BlinkingOrangeLabel(text: AppSkin.isMono ? LH("● STREAM") : title, mono: AppSkin.isMono)
                 } else if AppSkin.isMono {
                     monoLabel(on: on, error: error)
                 } else {
@@ -1303,7 +1303,7 @@ struct FullscreenBarButton: View {
             } label: {
                 HStack(spacing: 6) {
                     if mono && on { Text("●").foregroundColor(Color(red: 1, green: 0.42, blue: 0.38)) }
-                    Text(mono ? "DISPLAY" : "Display")
+                    Text(mono ? LH("DISPLAY") : LH("Display"))
                     if mono && on {
                         Text(output.source.label).foregroundColor(Color(white: 0.72)).lineLimit(1)
                     }
@@ -1441,9 +1441,9 @@ struct KeyboardShortcuts: View {
 
     var body: some View {
         ZStack {
-            Button("Cut") { engine.cut() }.keyboardShortcut(.space, modifiers: [])
-            Button("Quick Play") { engine.transition(slot: 1) }.keyboardShortcut(.return, modifiers: [])
-            Button("FTB") { engine.toggleFTB() }.keyboardShortcut("b", modifiers: [.command, .shift])
+            Button(LH("Cut")) { engine.cut() }.keyboardShortcut(.space, modifiers: [])
+            Button(LH("Quick Play")) { engine.transition(slot: 1) }.keyboardShortcut(.return, modifiers: [])
+            Button(LH("FTB")) { engine.toggleFTB() }.keyboardShortcut("b", modifiers: [.command, .shift])
             ForEach(1..<5) { n in
                 Button("Transition \(n)") { engine.transition(slot: n) }
                     .keyboardShortcut(KeyEquivalent(Character("\(n)")), modifiers: [.option])
@@ -1491,7 +1491,7 @@ struct SafeAreaGuides: View {
 struct OutputAlerts: View {
     @Environment(SwitcherEngine.self) var engine
     var body: some View {
-        let text: String? = engine.ftbOn ? "FADE TO BLACK" : (engine.lowVolumeAlert ? "LOW VOLUME" : nil)
+        let text: String? = engine.ftbOn ? LH("FADE TO BLACK") : (engine.lowVolumeAlert ? LH("LOW VOLUME") : nil)
         if let t = text {
             VStack {
                 Spacer()
@@ -1527,7 +1527,7 @@ private struct DelayChip: View {
     private var delayText: String {
         let ms = output.delayBufferedMs
         let held = ms >= 60_000 ? String(format: "%d:%02d", ms / 60_000, (ms / 1000) % 60) : String(format: "%.1fs", Double(ms) / 1000)
-        let disk = output.delayOnDisk ? " · DISK " + OutputConfig.bytesText(output.delayDiskBytes) : ""
+        let disk = output.delayOnDisk ? LH(" · DISK ") + OutputConfig.bytesText(output.delayDiskBytes) : ""
         return "DELAY \(output.config.name) · \(held)\(disk)"
     }
 

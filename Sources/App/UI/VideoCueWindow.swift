@@ -101,7 +101,7 @@ struct VideoCuePlayerWindow: View {
                 }
                 Spacer(minLength: 0)
                 // last thing in the column, away from GO
-                key("PANIC – BLACK SCREENS", fill: Theme.live, help: L("모두 즉시 검은 화면 · 무음")) { cue.panic() }
+                key(LH("PANIC – BLACK SCREENS"), fill: Theme.live, help: L("모두 즉시 검은 화면 · 무음")) { cue.panic() }
             }
             .padding(14)
             .frame(width: 440)
@@ -148,7 +148,7 @@ struct VideoCuePlayerWindow: View {
                         Text(L("스위처에 Video Cue 입력이 아직 없습니다.")).foregroundColor(.secondary)
                             .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                         Button(L("Video Cue 입력 추가")) {
-                            var c = InputConfig(kind: .videoCue, name: cue.number == 1 ? "Video Cue" : "Video Cue \(cue.number)")
+                            var c = InputConfig(kind: .videoCue, name: cue.number == 1 ? LH("Video Cue") : "Video Cue \(cue.number)")
                             c.cuePlayer = cue.number
                             engine.addInput(c)
                         }
@@ -197,7 +197,7 @@ struct VideoCuePlayerWindow: View {
                 if let field = typingField() { field.insertText(" ", replacementRange: field.selectedRange()); return }
                 cue.go()
             } label: {
-                Text("GO").font(.system(size: 34, weight: .heavy)).foregroundColor(.white)
+                Text(LH("GO")).font(.system(size: 34, weight: .heavy)).foregroundColor(.white)
                     .frame(maxWidth: .infinity, minHeight: 84)
                     .replayKey(Color(red: 0.16, green: 0.55, blue: 0.25), radius: 8)
             }
@@ -207,7 +207,7 @@ struct VideoCuePlayerWindow: View {
             .help(L("다음 큐 시작 (스페이스)"))
             HStack(spacing: 8) {
                 key("◀", help: L("이전 큐 선택")) { cue.previous() }
-                key("STOP", help: L("현재 큐를 페이드아웃 (Esc)")) {
+                key(LH("STOP"), help: L("현재 큐를 페이드아웃 (Esc)")) {
                     if let field = typingField() { field.window?.makeFirstResponder(nil); return }   // Esc ends the typing
                     cue.stop()
                 }
@@ -677,8 +677,8 @@ private struct CueInspector: View {
                         .pickerStyle(.segmented).labelsHidden()
                         HStack(spacing: 8) {
                             MiniNum(L("줌"), value: $c.zoom, range: 0.1...5, digits: 2)
-                            MiniNum("Pan X", value: $c.panX, range: -2...2, digits: 2)
-                            MiniNum("Pan Y", value: $c.panY, range: -2...2, digits: 2)
+                            MiniNum(LH("Pan X"), value: $c.panX, range: -2...2, digits: 2)
+                            MiniNum(LH("Pan Y"), value: $c.panY, range: -2...2, digits: 2)
                         }
                     }
                     group(L("크롭 %")) {
@@ -960,7 +960,7 @@ private struct CueOutputsPanel: View {
                 Button(L("모니터 번호 표시")) { map.identify() }.controlSize(.small)
                 Button {
                     // the sound already comes from the first output: a second one on Master would double it
-                    let base = cue.number == 1 ? "Video Cue" : "Video Cue \(cue.number) –"
+                    let base = cue.number == 1 ? LH("Video Cue") : "Video Cue \(cue.number) –"
                     var c = InputConfig(kind: .videoCue, name: "\(base) \(outputs.count + 1)")
                     c.cuePlayer = cue.number
                     if !outputs.isEmpty { c.buses = "" }

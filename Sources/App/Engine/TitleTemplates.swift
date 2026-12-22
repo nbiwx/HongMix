@@ -117,7 +117,7 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
         case .ltModern:
             return [
                 F(id: "Tag.Fill", kind: .shape, color: gold, x: 0.06, y: 0.725, w: 0.16, h: 0.05),
-                F(id: "Description.Text", text: "GUEST", color: "#111111", x: 0.07, y: 0.727, w: 0.14, h: 0.046,
+                F(id: "Description.Text", text: LH("GUEST"), color: "#111111", x: 0.07, y: 0.727, w: 0.14, h: 0.046,
                   fontSize: 0.03),
                 F(id: "Background.Fill", kind: .shape, color: "#111827F0", x: 0.06, y: 0.775, w: 0.46, h: 0.095)
                     .with { $0.color2 = "#1F2937F0" },
@@ -152,9 +152,9 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
             return [
                 F(id: "Background.Fill", kind: .shape, color: "#000000B3", x: 0.25, y: 0.78, w: 0.5, h: 0.13,
                   cornerRadius: 0.01),
-                F(id: "Headline.Text", text: "PLAYER NAME", x: 0.26, y: 0.79, w: 0.48, h: 0.065,
+                F(id: "Headline.Text", text: LH("PLAYER NAME"), x: 0.26, y: 0.79, w: 0.48, h: 0.065,
                   fontSize: 0.05, align: "center"),
-                F(id: "Description.Text", text: "Chip count 1,250,000", color: gold, x: 0.26, y: 0.85,
+                F(id: "Description.Text", text: LH("Chip count 1,250,000"), color: gold, x: 0.26, y: 0.85,
                   w: 0.48, h: 0.05, fontSize: 0.034, bold: false, align: "center"),
             ]
         case .ltTwoLine:
@@ -171,10 +171,10 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
                 F(id: "Background.Fill", kind: .shape, color: "#0A0A0AE8", x: 0.06, y: 0.72, w: 0.4, h: 0.18,
                   cornerRadius: 0.008).with { $0.color2 = "#1A1A1AE8" },
                 F(id: "Accent.Fill", kind: .shape, color: "#C8102E", x: 0.06, y: 0.72, w: 0.4, h: 0.006),
-                F(id: "Name.Text", text: "PLAYER NAME", x: 0.08, y: 0.738, w: 0.36, h: 0.065, fontSize: 0.05),
-                F(id: "Country.Text", text: "KOREA", color: "#9CA3AF", x: 0.08, y: 0.805, w: 0.2, h: 0.04,
+                F(id: "Name.Text", text: LH("PLAYER NAME"), x: 0.08, y: 0.738, w: 0.36, h: 0.065, fontSize: 0.05),
+                F(id: "Country.Text", text: LH("KOREA"), color: "#9CA3AF", x: 0.08, y: 0.805, w: 0.2, h: 0.04,
                   fontSize: 0.028, bold: false),
-                F(id: "ChipsLabel.Text", text: "CHIPS", color: "#9CA3AF", x: 0.26, y: 0.805, w: 0.18, h: 0.04,
+                F(id: "ChipsLabel.Text", text: LH("CHIPS"), color: "#9CA3AF", x: 0.26, y: 0.805, w: 0.18, h: 0.04,
                   fontSize: 0.026, bold: false, align: "right"),
                 F(id: "Chips.Text", text: "1,250,000", color: gold, x: 0.08, y: 0.845, w: 0.36, h: 0.05,
                   fontSize: 0.042, align: "right"),
@@ -183,7 +183,7 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
             return [
                 F(id: "Background.Fill", kind: .shape, color: "#000000CC", x: 0.4, y: 0.05, w: 0.2, h: 0.1,
                   cornerRadius: 0.05),
-                F(id: "Label.Text", text: "POT", color: "#9CA3AF", x: 0.4, y: 0.058, w: 0.2, h: 0.035,
+                F(id: "Label.Text", text: LH("POT"), color: "#9CA3AF", x: 0.4, y: 0.058, w: 0.2, h: 0.035,
                   fontSize: 0.026, align: "center"),
                 F(id: "Pot.Text", text: "245,000", color: gold, x: 0.4, y: 0.09, w: 0.2, h: 0.05, fontSize: 0.042,
                   align: "center"),
@@ -191,10 +191,10 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
         case .blindsBug:
             return [
                 F(id: "Level.Fill", kind: .shape, color: "#C8102EF0", x: 0.03, y: 0.04, w: 0.09, h: 0.06),
-                F(id: "Level.Text", text: "LV 12", x: 0.03, y: 0.045, w: 0.09, h: 0.05, fontSize: 0.03,
+                F(id: "Level.Text", text: LH("LV 12"), x: 0.03, y: 0.045, w: 0.09, h: 0.05, fontSize: 0.03,
                   align: "center"),
                 F(id: "Background.Fill", kind: .shape, color: "#0A0A0AE0", x: 0.12, y: 0.04, w: 0.26, h: 0.06),
-                F(id: "Blinds.Text", text: "1,000 / 2,000  ·  ANTE 2,000", x: 0.13, y: 0.045, w: 0.24, h: 0.05,
+                F(id: "Blinds.Text", text: LH("1,000 / 2,000  ·  ANTE 2,000"), x: 0.13, y: 0.045, w: 0.24, h: 0.05,
                   fontSize: 0.028, bold: false),
             ]
         case .playerVs:
@@ -202,10 +202,10 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
                 F(id: "Left.Fill", kind: .shape, color: "#1D4ED8E8", x: 0.1, y: 0.78, w: 0.36, h: 0.1),
                 F(id: "Right.Fill", kind: .shape, color: "#C8102EE8", x: 0.54, y: 0.78, w: 0.36, h: 0.1),
                 F(id: "VS.Fill", kind: .shape, color: "#111111", x: 0.46, y: 0.775, w: 0.08, h: 0.11),
-                F(id: "VS.Text", text: "VS", color: gold, x: 0.46, y: 0.79, w: 0.08, h: 0.08, fontSize: 0.05,
+                F(id: "VS.Text", text: LH("VS"), color: gold, x: 0.46, y: 0.79, w: 0.08, h: 0.08, fontSize: 0.05,
                   align: "center"),
-                F(id: "PlayerA.Text", text: "PLAYER A", x: 0.115, y: 0.79, w: 0.33, h: 0.08, fontSize: 0.045),
-                F(id: "PlayerB.Text", text: "PLAYER B", x: 0.555, y: 0.79, w: 0.33, h: 0.08, fontSize: 0.045,
+                F(id: "PlayerA.Text", text: LH("PLAYER A"), x: 0.115, y: 0.79, w: 0.33, h: 0.08, fontSize: 0.045),
+                F(id: "PlayerB.Text", text: LH("PLAYER B"), x: 0.555, y: 0.79, w: 0.33, h: 0.08, fontSize: 0.045,
                   align: "right"),
             ]
         case .fullText:
@@ -221,9 +221,9 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
                 F(id: "Background.Fill", kind: .shape, color: "#0F172A", x: 0, y: 0, w: 1, h: 1)
                     .with { $0.color2 = "#1E3A8A" },
                 F(id: "Line.Fill", kind: .shape, color: gold, x: 0.42, y: 0.56, w: 0.16, h: 0.006),
-                F(id: "Headline.Text", text: "EVENT TITLE", x: 0.08, y: 0.4, w: 0.84, h: 0.15, fontSize: 0.11,
+                F(id: "Headline.Text", text: LH("EVENT TITLE"), x: 0.08, y: 0.4, w: 0.84, h: 0.15, fontSize: 0.11,
                   align: "center").with { $0.shadow = true },
-                F(id: "Description.Text", text: "Day 1 · Main Event", color: "#CBD5E1", x: 0.08, y: 0.59, w: 0.84,
+                F(id: "Description.Text", text: LH("Day 1 · Main Event"), color: "#CBD5E1", x: 0.08, y: 0.59, w: 0.84,
                   h: 0.07, fontSize: 0.042, bold: false, align: "center"),
             ]
         case .startingSoon:
@@ -234,7 +234,7 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
                   align: "center"),
                 F(id: "Time.Text", mode: .countdown, text: "05:00", color: gold, x: 0.3, y: 0.52, w: 0.4, h: 0.12,
                   fontSize: 0.1, align: "center"),
-                F(id: "Description.Text", text: "STARTING SOON", color: "#9CA3AF", x: 0.08, y: 0.66, w: 0.84,
+                F(id: "Description.Text", text: LH("STARTING SOON"), color: "#9CA3AF", x: 0.08, y: 0.66, w: 0.84,
                   h: 0.06, fontSize: 0.034, bold: false, align: "center"),
             ]
         case .brb:
@@ -242,7 +242,7 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
                 F(id: "Background.Fill", kind: .shape, color: "#000000D9", x: 0, y: 0, w: 1, h: 1),
                 F(id: "Headline.Text", text: L("잠시 후 계속됩니다"), x: 0.08, y: 0.42, w: 0.84, h: 0.13,
                   fontSize: 0.085, align: "center"),
-                F(id: "Description.Text", text: "BE RIGHT BACK", color: gold, x: 0.08, y: 0.56, w: 0.84, h: 0.06,
+                F(id: "Description.Text", text: LH("BE RIGHT BACK"), color: gold, x: 0.08, y: 0.56, w: 0.84, h: 0.06,
                   fontSize: 0.036, align: "center"),
             ]
         case .quote:
@@ -259,7 +259,7 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
             return [
                 F(id: "Background.Fill", kind: .shape, color: "#DC2626F2", x: 0.86, y: 0.045, w: 0.1, h: 0.055,
                   cornerRadius: 0.0275),
-                F(id: "Headline.Text", text: "● LIVE", x: 0.86, y: 0.048, w: 0.1, h: 0.05, fontSize: 0.03,
+                F(id: "Headline.Text", text: LH("● LIVE"), x: 0.86, y: 0.048, w: 0.1, h: 0.05, fontSize: 0.03,
                   align: "center"),
             ]
         case .social:
@@ -276,7 +276,7 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
             return [
                 F(id: "Background.Fill", kind: .shape, color: "#000000B3", x: 0.4, y: 0.8, w: 0.2, h: 0.14,
                   cornerRadius: 0.01),
-                F(id: "Label.Text", text: "BREAK", color: gold, x: 0.4, y: 0.81, w: 0.2, h: 0.04,
+                F(id: "Label.Text", text: LH("BREAK"), color: gold, x: 0.4, y: 0.81, w: 0.2, h: 0.04,
                   fontSize: 0.03, align: "center"),
                 F(id: "Time.Text", mode: .countdown, text: "05:00", x: 0.4, y: 0.85, w: 0.2, h: 0.08,
                   fontSize: 0.065, align: "center"),
@@ -292,10 +292,10 @@ enum TitleTemplate: String, Codable, CaseIterable, Identifiable {
             return [
                 F(id: "Background.Fill", kind: .shape, color: "#101010E0", x: 0.03, y: 0.04, w: 0.46, h: 0.075,
                   cornerRadius: 0.008),
-                F(id: "TeamA.Text", text: "HOME", x: 0.04, y: 0.05, w: 0.13, h: 0.055, fontSize: 0.04),
+                F(id: "TeamA.Text", text: LH("HOME"), x: 0.04, y: 0.05, w: 0.13, h: 0.055, fontSize: 0.04),
                 F(id: "ScoreA.Text", text: "0", color: gold, x: 0.17, y: 0.05, w: 0.05, h: 0.055,
                   fontSize: 0.045, align: "center"),
-                F(id: "TeamB.Text", text: "AWAY", x: 0.23, y: 0.05, w: 0.13, h: 0.055, fontSize: 0.04),
+                F(id: "TeamB.Text", text: LH("AWAY"), x: 0.23, y: 0.05, w: 0.13, h: 0.055, fontSize: 0.04),
                 F(id: "ScoreB.Text", text: "0", color: gold, x: 0.36, y: 0.05, w: 0.05, h: 0.055,
                   fontSize: 0.045, align: "center"),
                 F(id: "Period.Text", text: "1", color: "#BBBBBB", x: 0.42, y: 0.05, w: 0.06, h: 0.055,

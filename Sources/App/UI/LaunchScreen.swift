@@ -19,12 +19,12 @@ final class LaunchModel: ObservableObject {
     }
 
     @Published var steps: [Step] = [
-        Step(id: 0, title: "VISUAL CORE · INITIALIZING METAL"),
-        Step(id: 1, title: "SESSION MEMORY · RESTORING"),
-        Step(id: 2, title: "INPUT MATRIX · ACQUIRING SIGNALS"),
-        Step(id: 3, title: "MEDIA I/O · CHECKING NDI RUNTIME"),
-        Step(id: 4, title: "CONTROL LINK · STARTING API"),
-        Step(id: 5, title: "HONGMIX SYSTEM · READY"),
+        Step(id: 0, title: LH("VISUAL CORE · INITIALIZING METAL")),
+        Step(id: 1, title: LH("SESSION MEMORY · RESTORING")),
+        Step(id: 2, title: LH("INPUT MATRIX · ACQUIRING SIGNALS")),
+        Step(id: 3, title: LH("MEDIA I/O · CHECKING NDI RUNTIME")),
+        Step(id: 4, title: LH("CONTROL LINK · STARTING API")),
+        Step(id: 5, title: LH("HONGMIX SYSTEM · READY")),
     ]
     @Published var progress: Double = 0
     @Published var visible = true
@@ -206,7 +206,7 @@ struct LaunchScreen: View {
                 .tracking(0.5)
                 .opacity(titleVisible ? 1 : 0)
                 .offset(y: titleVisible ? 0 : 8)
-            Text("LIVE PRODUCTION SWITCHER")
+            Text(LH("LIVE PRODUCTION SWITCHER"))
                 .font(.system(size: 12, weight: .semibold))
                 .tracking(4)
                 .foregroundColor(Color(white: 0.62))

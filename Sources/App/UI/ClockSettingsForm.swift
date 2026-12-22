@@ -27,7 +27,7 @@ struct ClockSettingsForm: View {
             if settings.mode == .clock {
                 Picker(L("표시"), selection: $settings.hour24) {
                     Text(L("24시간")).tag(true)
-                    Text("AM / PM").tag(false)
+                    Text(LH("AM / PM")).tag(false)
                 }
                 .pickerStyle(.segmented)
                 Toggle(L("초 표시"), isOn: $settings.showSeconds)

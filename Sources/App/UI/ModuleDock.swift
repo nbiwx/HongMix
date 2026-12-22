@@ -424,7 +424,7 @@ private struct VideoCueModuleBody: View {
     private var keys: some View {
         HStack(spacing: 6) {
             Button { cue.go() } label: {
-                Text("GO").font(.system(size: 18, weight: .heavy)).foregroundColor(.white)
+                Text(LH("GO")).font(.system(size: 18, weight: .heavy)).foregroundColor(.white)
                     .frame(maxWidth: .infinity, minHeight: 36)
                     .replayKey(Theme.quickPlay, radius: Theme.radius)
             }
@@ -433,7 +433,7 @@ private struct VideoCueModuleBody: View {
             small("chevron.up", L("이전 큐 선택")) { cue.previous() }
             small("chevron.down", L("다음 큐 선택")) { cue.next() }
             Button { cue.stop() } label: {
-                Text("STOP").font(.system(size: 12, weight: .heavy)).foregroundColor(.white)
+                Text(LH("STOP")).font(.system(size: 12, weight: .heavy)).foregroundColor(.white)
                     .frame(width: 54, height: 36).replayKey(ReplayKey.neutral, radius: Theme.radius)
             }
             .buttonStyle(.plain)
@@ -744,20 +744,20 @@ struct ReplayModule: View {
                             .opacity(replay.settings.slots[k] == nil ? 0.4 : 1)
                         }
                     }
-                    Text(ch.live ? "LIVE" : String(format: "−%.1f s · %d%%", ch.behindLive, Int((ch.speed * 100).rounded())))
+                    Text(ch.live ? LH("LIVE") : String(format: "−%.1f s · %d%%", ch.behindLive, Int((ch.speed * 100).rounded())))
                         .font(.system(size: 20, weight: .bold, design: .monospaced))
                         .foregroundColor(ch.live ? Theme.live : .white)
                 }
             }
             HStack(spacing: 4) {
-                ModuleKey(title: replay.pendingIn == nil ? "IN" : "IN ●", fill: replay.pendingIn == nil ? ReplayKey.neutral : Theme.accent) { replay.markIn() }
-                ModuleKey(title: "OUT") { replay.markOut() }
+                ModuleKey(title: replay.pendingIn == nil ? LH("IN") : LH("IN ●"), fill: replay.pendingIn == nil ? ReplayKey.neutral : Theme.accent) { replay.markIn() }
+                ModuleKey(title: LH("OUT")) { replay.markOut() }
             }
             HStack(spacing: 4) {
-                ModuleKey(title: "−2s") { replay.jump(seconds: -2) }
+                ModuleKey(title: LH("−2s")) { replay.jump(seconds: -2) }
                 ModuleKey(title: "▶︎ ❚❚", fill: Theme.quickPlay) { replay.playPause() }
-                ModuleKey(title: "+2s") { replay.jump(seconds: 2) }
-                ModuleKey(title: "LIVE", fill: Theme.live) { replay.goLive() }
+                ModuleKey(title: LH("+2s")) { replay.jump(seconds: 2) }
+                ModuleKey(title: LH("LIVE"), fill: Theme.live) { replay.goLive() }
             }
             HStack(spacing: 4) {
                 ForEach([0.25, 0.5, 0.75, 1.0], id: \.self) { v in
@@ -869,7 +869,7 @@ private struct PTZPresetRow: View {
                 Circle().fill(ptz.isConnected ? Color.green : (ptz.cameraError != nil ? Color.orange : Color.secondary)).frame(width: 7, height: 7)
                 Text(title).font(.system(size: 11, weight: .semibold)).lineLimit(1)
                 if onAir {
-                    Text("ON AIR").font(.system(size: 9, weight: .heavy)).foregroundColor(.white)
+                    Text(LH("ON AIR")).font(.system(size: 9, weight: .heavy)).foregroundColor(.white)
                         .padding(.horizontal, 4).padding(.vertical, 1).background(Theme.program)
                 }
             }

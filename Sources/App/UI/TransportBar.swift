@@ -120,11 +120,11 @@ private struct PositionBar: View {
                 RoundedRectangle(cornerRadius: 2).fill(Theme.accent).frame(width: x(pos), height: 8)
                 if input.markIn > 0 {
                     Rectangle().fill(Color.green).frame(width: 6, height: 14).offset(x: x(input.markIn) - 3)
-                        .help("Mark In " + TransportControls.tc(input.markIn))
+                        .help(LH("Mark In ") + TransportControls.tc(input.markIn))
                 }
                 if input.markOut > 0 {
                     Rectangle().fill(Color.red).frame(width: 6, height: 14).offset(x: x(input.markOut) - 3)
-                        .help("Mark Out " + TransportControls.tc(input.markOut))
+                        .help(LH("Mark Out ") + TransportControls.tc(input.markOut))
                 }
                 // playhead
                 Rectangle().fill(Color.white).frame(width: 2, height: 16).offset(x: x(pos) - 1)

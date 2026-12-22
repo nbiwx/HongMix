@@ -113,7 +113,7 @@ struct VirtualPTZWindow: View {
         HStack(spacing: 14) {
             Image(systemName: "arrow.up.left.and.arrow.down.right").font(.system(size: 18, weight: .semibold)).foregroundColor(vptzOrange)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Virtual PTZ").font(.system(size: 17, weight: .bold))
+                Text(LH("Virtual PTZ")).font(.system(size: 17, weight: .bold))
                 Text(L("한 카메라 화면에서 여러 입력을 잘라 냅니다 (다시 디코딩하지 않음)"))
                     .font(.system(size: 11)).foregroundColor(.secondary).fixedSize()
             }

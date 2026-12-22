@@ -82,7 +82,7 @@ struct KeyPicker<T: Hashable>: View {
 /// Small red "ON AIR" tally badge.
 struct OnAirBadge: View {
     var body: some View {
-        Text("ON AIR").font(.system(size: 9, weight: .heavy)).tracking(0.8)
+        Text(LH("ON AIR")).font(.system(size: 9, weight: .heavy)).tracking(0.8)
             .foregroundColor(.white)
             .padding(.horizontal, 5).padding(.vertical, 1)
             .background(RoundedRectangle(cornerRadius: 2).fill(BC.onAir))

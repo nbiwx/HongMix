@@ -66,8 +66,8 @@ struct OverlaySettingsSheet: View {
             Picker(L("전환 효과"), selection: o.effect) {
                 ForEach(OverlayEffect.allCases) { Text($0.label).tag($0) }
             }
-            NumberField("Effect Duration", value: o.durationMs, in: 0...5000, unit: "ms", step: 100)
-            DecimalField("Duration", value: o.autoCloseSeconds, in: 0...600,
+            NumberField(LH("Effect Duration"), value: o.durationMs, in: 0...5000, unit: "ms", step: 100)
+            DecimalField(LH("Duration"), value: o.autoCloseSeconds, in: 0...600,
                          unit: o.wrappedValue.autoCloseSeconds == 0 ? L("초 · 0 = 자동으로 닫지 않음") : L("초 후 자동으로 닫힘"),
                          step: 1)
         }

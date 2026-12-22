@@ -72,7 +72,7 @@ struct RundownView: View {
                 Button { rundown.previous(engine) } label: { Image(systemName: "backward.end.fill") }
                     .help(L("이전 항목 다시 실행"))
                 Button { rundown.next(engine) } label: {
-                    Text("NEXT").font(.system(size: 16, weight: .heavy)).frame(width: 90, height: 34)
+                    Text(LH("NEXT")).font(.system(size: 16, weight: .heavy)).frame(width: 90, height: 34)
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(Theme.program)

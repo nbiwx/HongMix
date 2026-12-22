@@ -25,10 +25,10 @@ struct AuxMatrixWindow: View {
     }
 
     private var fixed: [Cell] {
-        [Cell(id: "pgm", title: "PGM", sub: L("프로그램"), src: .program, stripe: nil),
-         Cell(id: "cln", title: "CLEAN", sub: L("오버레이 제외"), src: .clean, stripe: nil),
-         Cell(id: "pvw", title: "PVW", sub: L("미리보기"), src: .preview, stripe: nil),
-         Cell(id: "mv", title: "MV", sub: "MultiView", src: .multiview, stripe: nil)]
+        [Cell(id: "pgm", title: LH("PGM"), sub: L("프로그램"), src: .program, stripe: nil),
+         Cell(id: "cln", title: LH("CLEAN"), sub: L("오버레이 제외"), src: .clean, stripe: nil),
+         Cell(id: "pvw", title: LH("PVW"), sub: L("미리보기"), src: .preview, stripe: nil),
+         Cell(id: "mv", title: LH("MV"), sub: LH("MultiView"), src: .multiview, stripe: nil)]
     }
 
     private var inputCells: [Cell] {

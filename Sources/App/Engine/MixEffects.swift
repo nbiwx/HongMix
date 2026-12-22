@@ -6,7 +6,8 @@ enum TransitionType: String, Codable, CaseIterable, Identifiable {
     case fade, merge, wipe, slide, fly, crossZoom, zoom, dip
 
     var id: String { rawValue }
-    var label: String {
+    /// English (canonical) name — used for API/name parsing, independent of the UI language.
+    var canonicalName: String {
         switch self {
         case .fade: return "Fade"
         case .merge: return "Merge"
@@ -18,6 +19,7 @@ enum TransitionType: String, Codable, CaseIterable, Identifiable {
         case .dip: return "FadeToBlack"
         }
     }
+    var label: String { LH(canonicalName) }
     var shaderCode: Int32 {
         switch self {
         case .fade: return 1
@@ -31,7 +33,7 @@ enum TransitionType: String, Codable, CaseIterable, Identifiable {
         }
     }
     static func named(_ s: String) -> TransitionType? {
-        allCases.first { $0.label.caseInsensitiveCompare(s) == .orderedSame || $0.rawValue.caseInsensitiveCompare(s) == .orderedSame }
+        allCases.first { $0.canonicalName.caseInsensitiveCompare(s) == .orderedSame || $0.rawValue.caseInsensitiveCompare(s) == .orderedSame }
     }
 }
 
@@ -46,10 +48,10 @@ enum OverlayEffect: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .cut: return "Cut"
-        case .fade: return "Fade"
-        case .zoom: return "Zoom"
-        case .slide: return "Slide"
+        case .cut: return LH("Cut")
+        case .fade: return LH("Fade")
+        case .zoom: return LH("Zoom")
+        case .slide: return LH("Slide")
         }
     }
 }

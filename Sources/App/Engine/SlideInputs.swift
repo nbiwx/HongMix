@@ -32,7 +32,8 @@ import ImageIO
 enum SlideTransitionStyle: String, Codable, CaseIterable, Identifiable {
     case cut, fade, dip, wipe, slide
     var id: String { rawValue }
-    var label: String {
+    /// English (canonical) name — used for name parsing, independent of the UI language.
+    var canonicalName: String {
         switch self {
         case .cut: return "Cut"
         case .fade: return "Fade"
@@ -41,8 +42,9 @@ enum SlideTransitionStyle: String, Codable, CaseIterable, Identifiable {
         case .slide: return "Slide"
         }
     }
+    var label: String { LH(canonicalName) }
     static func named(_ s: String) -> SlideTransitionStyle? {
-        allCases.first { $0.rawValue.caseInsensitiveCompare(s) == .orderedSame || $0.label.caseInsensitiveCompare(s) == .orderedSame }
+        allCases.first { $0.rawValue.caseInsensitiveCompare(s) == .orderedSame || $0.canonicalName.caseInsensitiveCompare(s) == .orderedSame }
     }
 }
 

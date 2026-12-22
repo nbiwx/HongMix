@@ -756,7 +756,7 @@ struct AVSyncFaceLive: View {
                 Text(L("소리 크기")).font(.system(size: 10, weight: .semibold)).foregroundColor(Theme.accent)
                 curve(s.audioCurve, s.curveLastAge, glide, Theme.accent, mirrored: true).frame(height: 44)
                 HStack {
-                    Text("−12 s"); Spacer(); Text("−8 s"); Spacer(); Text("−4 s"); Spacer(); Text(L("지금"))
+                    Text(LH("−12 s")); Spacer(); Text(LH("−8 s")); Spacer(); Text(LH("−4 s")); Spacer(); Text(L("지금"))
                 }
                 .font(.system(size: 9).monospacedDigit()).foregroundStyle(.tertiary)
             }
@@ -937,7 +937,7 @@ struct AVSyncCurve: View {
 /// Input tile: the watched input's face check is more than one frame off (yellow, no change made).
 struct AVSyncTileMark: View {
     var body: some View {
-        Text("A/V").font(.system(size: 9, weight: .heavy)).foregroundColor(.black)
+        Text(LH("A/V")).font(.system(size: 9, weight: .heavy)).foregroundColor(.black)
             .padding(.horizontal, 3).padding(.vertical, 1)
             .background(Color.yellow)
             .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))

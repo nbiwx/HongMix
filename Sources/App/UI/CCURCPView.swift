@@ -60,7 +60,7 @@ struct CCURCPView: View {
 
     private var camRow: some View {
         HStack(alignment: .top, spacing: 8) {
-            Text("CAM").font(.system(size: 10, weight: .heavy)).foregroundColor(.secondary).frame(width: 30, height: 46)
+            Text(LH("CAM")).font(.system(size: 10, weight: .heavy)).foregroundColor(.secondary).frame(width: 30, height: 46)
             ForEach(0..<max(9, min(16, cams.count)), id: \.self) { n in camKey(n) }
             Spacer(minLength: 8)
             if let c = cam { status(c) }
@@ -163,7 +163,7 @@ struct CCURCPView: View {
 
     private func onAirBar(_ c: InputSource) -> some View {
         HStack(spacing: 10) {
-            Text("ON AIR").font(.system(size: 11, weight: .heavy))
+            Text(LH("ON AIR")).font(.system(size: 11, weight: .heavy))
             Text(Lf("CAM %@ · %@ — 바꾸는 값이 바로 방송에 보입니다", camNumber(c), c.name))
                 .font(.system(size: 11, weight: .semibold)).lineLimit(1).truncationMode(.middle)
             Spacer()
@@ -203,26 +203,26 @@ struct CCURCPView: View {
         let bars = ctl(.bars, c), detail = ctl(.detail, c), knee = ctl(.knee, c)
         return VStack(spacing: 8) {
             HStack(spacing: 6) {
-                toggleKey("BARS", bars, c, .bars)
-                pushKey("AWB", .awb, c, help: L("원푸시 화이트: 흰 종이를 화면에 채우고 누르세요"))
+                toggleKey(LH("BARS"), bars, c, .bars)
+                pushKey(LH("AWB"), .awb, c, help: L("원푸시 화이트: 흰 종이를 화면에 채우고 누르세요"))
                 pushKey("ABB", .abb, c, help: L("자동 블랙 밸런스 (렌즈를 닫고 누르세요)"))
                 pushKey("AF", .af, c, help: L("원푸시 자동 초점"))
             }
             HStack(spacing: 6) {
-                toggleKey("DETAIL", detail, c, .detail)
-                toggleKey("KNEE", knee, c, .knee)
-                panelKey("COARSE", lit: ccu.coarse, enabled: true,
+                toggleKey(LH("DETAIL"), detail, c, .detail)
+                toggleKey(LH("KNEE"), knee, c, .knee)
+                panelKey(LH("COARSE"), lit: ccu.coarse, enabled: true,
                          help: L("COARSE: 노브와 조이스틱이 4칸씩 움직입니다 (끄면 1칸씩 미세 조정)")) { ccu.coarse.toggle() }
-                panelKey("SCENE", lit: sceneOpen, enabled: ccu.rcpProtocol(c) != .none,
+                panelKey(LH("SCENE"), lit: sceneOpen, enabled: ccu.rcpProtocol(c) != .none,
                          help: L("장면 1–6: 이 카메라 값을 HongMix에 저장하고 불러옵니다")) { sceneOpen.toggle() }
                     .popover(isPresented: $sceneOpen, arrowEdge: .bottom) { scenePopover(c) }
             }
             HStack(alignment: .top, spacing: 6) {
-                display("GAIN", .gain, c)
-                display("SHUTTER", .shutter, c)
-                display("WB", .kelvin, c)
-                display("TINT", .tint, c)
-                display("ND", .nd, c)
+                display(LH("GAIN"), .gain, c)
+                display(LH("SHUTTER"), .shutter, c)
+                display(LH("WB"), .kelvin, c)
+                display(LH("TINT"), .tint, c)
+                display(LH("ND"), .nd, c)
             }
             .padding(.top, 4)
         }
@@ -260,7 +260,7 @@ struct CCURCPView: View {
     }
 
     private func toggleKey(_ t: String, _ x: RCPControl, _ c: InputSource, _ k: RCPKind) -> some View {
-        panelKey(t, lit: x.supported && x.current == 1, enabled: x.supported, help: x.supported ? ([t + " ON / OFF", reason(x)].filter { !$0.isEmpty }.joined(separator: "\n")) : x.reason) {
+        panelKey(t, lit: x.supported && x.current == 1, enabled: x.supported, help: x.supported ? ([t + LH(" ON / OFF"), reason(x)].filter { !$0.isEmpty }.joined(separator: "\n")) : x.reason) {
             ccu.change(k, to: x.current == 1 ? 0 : 1, camera: c)
         }
     }
@@ -309,7 +309,7 @@ struct CCURCPView: View {
                     .disabled(s == nil && !storeArmed)
                 }
                 Button { storeArmed.toggle() } label: {
-                    Text("STORE").font(.system(size: 12, weight: .heavy)).foregroundColor(storeArmed ? .black : Self.orange)
+                    Text(LH("STORE")).font(.system(size: 12, weight: .heavy)).foregroundColor(storeArmed ? .black : Self.orange)
                         .frame(width: 70, height: 40)
                         .background(RoundedRectangle(cornerRadius: 5).fill(storeArmed ? Self.orange : Self.keyBG))
                 }
@@ -349,9 +349,9 @@ struct CCURCPView: View {
             Divider().opacity(0.4)
             HStack(spacing: 0) {
                 Color.clear.frame(width: 62, height: 1)
-                knob(.saturation, c, color: Color(white: 0.8), title: "SAT", caption: true).frame(maxWidth: .infinity)
-                knob(.contrast, c, color: Color(white: 0.8), title: "CONTRAST", caption: true).frame(maxWidth: .infinity)
-                knob(.hue, c, color: Color(white: 0.8), title: "HUE", caption: true).frame(maxWidth: .infinity)
+                knob(.saturation, c, color: Color(white: 0.8), title: LH("SAT"), caption: true).frame(maxWidth: .infinity)
+                knob(.contrast, c, color: Color(white: 0.8), title: LH("CONTRAST"), caption: true).frame(maxWidth: .infinity)
+                knob(.hue, c, color: Color(white: 0.8), title: LH("HUE"), caption: true).frame(maxWidth: .infinity)
             }
         }
     }
@@ -387,12 +387,12 @@ struct CCURCPView: View {
                 Text(camNumber(c)).font(.system(size: 34, weight: .heavy, design: .rounded))
                     .foregroundColor(.white).frame(width: 66, height: 58)
                     .background(RoundedRectangle(cornerRadius: 6).fill(pgm ? ME2Colors.program : pvw ? ME2Colors.preview : Self.keyBG))
-                    .help(pgm ? "PGM" : pvw ? "PVW" : "")
+                    .help(pgm ? LH("PGM") : pvw ? LH("PVW") : "")
                 VStack(spacing: 2) {
                     HStack {
-                        Text("IRIS").font(.system(size: 9, weight: .heavy)).foregroundColor(.secondary)
+                        Text(LH("IRIS")).font(.system(size: 9, weight: .heavy)).foregroundColor(.secondary)
                         Spacer()
-                        if auto { Text("AUTO").font(.system(size: 9, weight: .heavy)).foregroundColor(.black).padding(.horizontal, 4).background(Self.lcd) }
+                        if auto { Text(LH("AUTO")).font(.system(size: 9, weight: .heavy)).foregroundColor(.black).padding(.horizontal, 4).background(Self.lcd) }
                     }
                     Text(iris.supported ? iris.display : "—").font(.system(size: 26, weight: .heavy, design: .monospaced)).foregroundColor(Self.lcd)
                         .lineLimit(1).minimumScaleFactor(0.5)
@@ -418,13 +418,13 @@ struct CCURCPView: View {
                     .disabled(ccu.locked)
                     .help(L("조이스틱: 위·아래로 끌기 = IRIS · 둘레를 돌리거나 스크롤 = M.BLACK"))
                 VStack(spacing: 6) {
-                    panelKey("AUTO IRIS", lit: auto, enabled: ccu.canAutoIris(c) && !locked && !ccu.locked, help: ccu.canAutoIris(c) ? L("자동 조리개 켜기/끄기") : iris.reason,
+                    panelKey(LH("AUTO IRIS"), lit: auto, enabled: ccu.canAutoIris(c) && !locked && !ccu.locked, help: ccu.canAutoIris(c) ? L("자동 조리개 켜기/끄기") : iris.reason,
                              height: 36) { ccu.toggleAutoIris(c) }
-                    panelKey("CALL", lit: ccu.calling?.id == c.id, enabled: !ccu.locked, tint: ME2Colors.program,
+                    panelKey(LH("CALL"), lit: ccu.calling?.id == c.id, enabled: !ccu.locked, tint: ME2Colors.program,
                              help: CCUNet.has(ccu.brand(c), .call) ? L("CALL: CAM 키와 카메라 탤리 램프가 3초 깜박입니다")
                                                                    : L("CALL: HongMix의 CAM 키가 3초 깜박입니다 (이 카메라는 탤리 램프 명령이 없습니다)"),
                              height: 36) { ccu.press(.call, c) }
-                    panelKey(ccu.locked ? "LOCKED" : "PANEL ACTIVE", lit: !ccu.locked, enabled: true,
+                    panelKey(ccu.locked ? LH("LOCKED") : LH("PANEL ACTIVE"), lit: !ccu.locked, enabled: true,
                              help: L("잠그면 모든 조작이 꺼집니다 (값 읽기는 계속). 단축키 L"), height: 36) { ccu.locked.toggle() }
                 }
                 .frame(maxWidth: .infinity)
@@ -469,9 +469,9 @@ struct CCUPictureColumn: View {
             .clipShape(RoundedRectangle(cornerRadius: 5))
             .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(Color.white.opacity(0.12)))
             HStack(spacing: 6) {
-                overlayKey("FALSE COLOR", .falseColor, L("폴스 컬러: 밝기를 색으로 (보라 = 0 · 초록 = 18% 회색 · 분홍 = 피부 · 빨강 = 클립)"))
-                overlayKey("ZEBRA", .zebra, L("제브라: 95 IRE 이상에 줄무늬"))
-                overlayKey("PEAKING", .peaking, L("포커스 피킹: 초점이 맞은 윤곽을 주황색으로"))
+                overlayKey(LH("FALSE COLOR"), .falseColor, L("폴스 컬러: 밝기를 색으로 (보라 = 0 · 초록 = 18% 회색 · 분홍 = 피부 · 빨강 = 클립)"))
+                overlayKey(LH("ZEBRA"), .zebra, L("제브라: 95 IRE 이상에 줄무늬"))
+                overlayKey(LH("PEAKING"), .peaking, L("포커스 피킹: 초점이 맞은 윤곽을 주황색으로"))
                 Spacer(minLength: 0)
                 Text(String(format: "▲ %.1f%%  ▼ %.1f%%", scopes.clipHigh, scopes.clipLow))
                     .font(.system(size: 10, design: .monospaced)).foregroundColor(.secondary)
@@ -481,8 +481,8 @@ struct CCUPictureColumn: View {
             let sw = (picW - 8) / 2, sh = max(60, (height - picH - 40 - 8) / 2)
             VStack(spacing: 8) {
                 let st = still ? stillFrame?.scopes : nil
-                HStack(spacing: 8) { pane("WAVEFORM", st?.wave ?? scopes.waveform).frame(width: sw, height: sh); pane("VECTORSCOPE", st?.vector ?? scopes.vector).frame(width: sw, height: sh) }
-                HStack(spacing: 8) { pane("RGB PARADE", st?.parade ?? scopes.parade).frame(width: sw, height: sh); pane("HISTOGRAM", st?.hist ?? scopes.histogram).frame(width: sw, height: sh) }
+                HStack(spacing: 8) { pane(LH("WAVEFORM"), st?.wave ?? scopes.waveform).frame(width: sw, height: sh); pane(LH("VECTORSCOPE"), st?.vector ?? scopes.vector).frame(width: sw, height: sh) }
+                HStack(spacing: 8) { pane(LH("RGB PARADE"), st?.parade ?? scopes.parade).frame(width: sw, height: sh); pane(LH("HISTOGRAM"), st?.hist ?? scopes.histogram).frame(width: sw, height: sh) }
             }
         }
         .frame(width: width, alignment: .top)

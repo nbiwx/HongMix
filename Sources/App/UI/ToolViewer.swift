@@ -15,16 +15,16 @@ enum ToolKind: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .videoCue: return "Video Cue"
-        case .talentCue: return "Talent Cue"
-        case .audioMixer: return "Audio Mixer"
-        case .videoCall: return "Remote Guests"
-        case .multiLayouts: return "MultiLayouts"
-        case .replay: return "Replay"
-        case .scopes: return "Scopes"
-        case .ptz: return "PTZ"
-        case .rundown: return "Rundown"
-        case .prompter: return "Teleprompter"
+        case .videoCue: return LH("Video Cue")
+        case .talentCue: return LH("Talent Cue")
+        case .audioMixer: return LH("Audio Mixer")
+        case .videoCall: return LH("Remote Guests")
+        case .multiLayouts: return LH("MultiLayouts")
+        case .replay: return LH("Replay")
+        case .scopes: return LH("Scopes")
+        case .ptz: return LH("PTZ")
+        case .rundown: return LH("Rundown")
+        case .prompter: return LH("Teleprompter")
         }
     }
 

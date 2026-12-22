@@ -16,7 +16,7 @@ struct MultiLayoutWindow: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
-                Text("MultiLayout").font(.headline)
+                Text(LH("MultiLayout")).font(.headline)
                 if layouts.count > 1 {
                     Picker("", selection: Binding(get: { current?.id }, set: { chosen = $0 })) {
                         ForEach(layouts, id: \.id) { Text($0.name).tag(Optional($0.id)) }
@@ -128,7 +128,7 @@ struct MultiLayoutEditor: View {
             }
             .frame(maxHeight: 300)
             Button { takePreview() } label: {
-                Text("TAKE").font(.system(size: 15, weight: .heavy)).frame(maxWidth: .infinity, minHeight: 30)
+                Text(LH("TAKE")).font(.system(size: 15, weight: .heavy)).frame(maxWidth: .infinity, minHeight: 30)
             }
             .cueKey(editing != nil && edited != live ? Theme.live : nil, prominent: true, cleanTint: .red)
             .disabled(edited == live)
@@ -566,7 +566,7 @@ struct MLCanvas: View {
             }
             .overlay(alignment: .topTrailing) {
                 if onAir && isLive {
-                    Text("LIVE").font(.system(size: 11, weight: .heavy)).foregroundColor(.white)
+                    Text(LH("LIVE")).font(.system(size: 11, weight: .heavy)).foregroundColor(.white)
                         .padding(.horizontal, 6).padding(.vertical, 2).background(Theme.live).padding(6)
                 }
             }

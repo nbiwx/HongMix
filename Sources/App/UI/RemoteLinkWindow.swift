@@ -71,7 +71,7 @@ enum RemoteState {
         switch self {
         case .offline: return L("오프라인")
         case .connecting: return L("연결 중…")
-        case .live: return "LIVE"
+        case .live: return LH("LIVE")
         case .trouble: return L("문제 있음")
         }
     }
@@ -312,7 +312,7 @@ private struct RemoteSendPanel: View {
         Ticker(every: 1) { _ in
             RemotePanel(title: L("송신") + "  →", state: engine.remoteSendState(link)) {
                 StreamTabs(tab: $tab, extra: $link.extraSend,
-                           names: (0..<2).map { sourceName(engine.remoteOutput(link, $0)?.config) ?? (($0 == 0) ? "Program" : "MultiView") },
+                           names: (0..<2).map { sourceName(engine.remoteOutput(link, $0)?.config) ?? (($0 == 0) ? LH("Program") : LH("MultiView")) },
                            apply: reconnect)
                 PictureWithMeter(badge: sourceName(o?.config).map { o?.config.outHeight ?? 0 > 0 ? "\($0) · \(o!.config.outHeight)p" : $0 },
                                  state: engine.remoteSendState(link, k),
@@ -339,11 +339,11 @@ private struct RemoteSendPanel: View {
     private func sourceName(_ c: OutputConfig?) -> String? {
         guard let c else { return nil }
         switch c.source {
-        case .clean?: return "Clean feed"
+        case .clean?: return LH("Clean feed")
         case .multiview?: return engine.multiViews.first?.name.isEmpty == false ? engine.multiViews[0].name : "MultiView"
-        case .multiviewID(let id)?: return engine.multiViews.first { $0.id == id }.map { $0.name.isEmpty ? "MultiView" : $0.name } ?? "MultiView"
-        case .input(let id)?: return engine.inputs.first { $0.id == id }?.name ?? "Input"
-        default: return c.bus == 1 ? "Program" : "Output \(c.bus)"
+        case .multiviewID(let id)?: return engine.multiViews.first { $0.id == id }.map { $0.name.isEmpty ? LH("MultiView") : $0.name } ?? LH("MultiView")
+        case .input(let id)?: return engine.inputs.first { $0.id == id }?.name ?? LH("Input")
+        default: return c.bus == 1 ? LH("Program") : "Output \(c.bus)"
         }
     }
 }
@@ -397,7 +397,7 @@ private struct SendSettings: View {
                 label(L("영상"))
                 Picker("", selection: picture) {
                     Text(L("Output 1 (프로그램)")).tag("bus:1")
-                    Text("Clean feed").tag("clean")
+                    Text(LH("Clean feed")).tag("clean")
                     ForEach(2...4, id: \.self) { b in Text("Output \(b)").tag("bus:\(b)") }
                     Divider()
                     ForEach(Array(engine.multiViews.enumerated()), id: \.element.id) { n, mv in
@@ -414,7 +414,7 @@ private struct SendSettings: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Picker("", selection: audio) {
                         Text(L("Master, 상대 스튜디오 제외 (믹스마이너스)")).tag("minus")
-                        ForEach(AudioBus.all, id: \.self) { b in Text(b == "M" ? "Master" : "Bus \(b)").tag(b) }
+                        ForEach(AudioBus.all, id: \.self) { b in Text(b == "M" ? LH("Master") : "Bus \(b)").tag(b) }
                     }.labelsHidden()
                     if output.config.audioMinusInput != nil {
                         // the mixer cannot take one voice back out of a processed bus

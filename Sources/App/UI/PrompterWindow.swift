@@ -595,7 +595,7 @@ private struct PrompterLinkRow: View {
             Text(link).font(.system(.caption, design: .monospaced)).lineLimit(1).truncationMode(.middle).textSelection(.enabled)
             HStack {
                 Button(L("복사")) { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(link, forType: .string) }
-                Button("QR") { qr.toggle() }
+                Button(LH("QR")) { qr.toggle() }
             }
             if qr, let img = Self.qrImage(link) {
                 Image(nsImage: img).interpolation(.none).resizable().frame(width: 180, height: 180).background(Color.white)

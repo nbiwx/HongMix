@@ -105,15 +105,15 @@ struct TransitionColumn: View {
             TransitionTabs()
             TransitionLength()
             VStack(spacing: 6) {         // one row each: the buttons take the free height (2.3.5)
-                BigTakeButton(title: "CUT", sub: nil, fill: AppLook.hardware ? HWLook.cream : Theme.primaryFill, text: .black) { engine.cut() }
+                BigTakeButton(title: LH("CUT"), sub: nil, fill: AppLook.hardware ? HWLook.cream : Theme.primaryFill, text: .black) { engine.cut() }
                     .help(L("컷 — 바로 넘김 (Space)"))
                 let sel = engine.transitionSlots[max(0, min(3, engine.autoSlot))]
-                BigTakeButton(title: "AUTO", sub: "\(sel.type.label) \(TransitionLength.seconds(sel.durationMs))", fill: Theme.brand,
+                BigTakeButton(title: LH("AUTO"), sub: "\(sel.type.label) \(TransitionLength.seconds(sel.durationMs))", fill: Theme.brand,
                               text: Color(red: 0.16, green: 0.07, blue: 0.02), active: engine.transitioning) {
                     engine.transition(slot: engine.autoSlot + 1)
                 }
                 .help(Lf("선택한 트랜지션으로 넘김 (%@ · %@ ms)", sel.type.label, "\(sel.durationMs)"))
-                BigTakeButton(title: "Quick Play", sub: nil, fill: Theme.quickPlay,
+                BigTakeButton(title: LH("Quick Play"), sub: nil, fill: Theme.quickPlay,
                               text: Color(red: 0.84, green: 0.87, blue: 1.0)) {
                     engine.transition(slot: 1)
                 }
@@ -124,10 +124,10 @@ struct TransitionColumn: View {
                 .frame(height: 24)
             OverlayBank()
             StingerRow()
-            FlatButton(title: "FTB", active: engine.ftbOn, height: 26, fontSize: 12, weight: .bold) {
+            FlatButton(title: LH("FTB"), active: engine.ftbOn, height: 26, fontSize: 12, weight: .bold) {
                 engine.toggleFTB()
             }
-            .help("Fade To Black (⇧⌘B)")
+            .help(LH("Fade To Black (⇧⌘B)"))
         }
         .padding(.bottom, 2)
     }
@@ -368,7 +368,7 @@ private struct StingerRow: View {
         let name = engine.input(withID: cfg.inputID)?.name
         HStack(spacing: 4) {
             Menu {
-                Section("Stinger") {
+                Section(LH("Stinger")) {
                     ForEach(1...SwitcherEngine.stingerCount, id: \.self) { n in
                         Button((slot == n ? "✓ " : "") + "Stinger \(n)" + (title(n).map { " · \($0)" } ?? " · " + L("비어 있음"))
                                + "  ⌃⌥\(n)") { model.tab = n }
@@ -386,7 +386,7 @@ private struct StingerRow: View {
                 }
             } label: {
                 HStack(spacing: 2) {
-                    Text(slot == 1 ? (name ?? "Stinger 1") : "\(slot) · " + (title(slot) ?? "Stinger \(slot)"))
+                    Text(slot == 1 ? (name ?? LH("Stinger 1")) : "\(slot) · " + (title(slot) ?? "Stinger \(slot)"))
                         .lineLimit(1).truncationMode(.middle)
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.down").font(.system(size: 7, weight: .bold))
@@ -406,7 +406,7 @@ private struct StingerRow: View {
             let on = engine.stingerActive == slot
             let pink = Theme.overlayChannel(5)
             Button { engine.stinger(slot) } label: {
-                Text("STINGER")
+                Text(LH("STINGER"))
                     .font(.system(size: 10, weight: .heavy))
                     .foregroundColor(on ? .white : pink)
                     .frame(width: 62, height: 24)
@@ -863,7 +863,7 @@ struct CategoryBar: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            tab(0, label: "ALL")
+            tab(0, label: LH("ALL"))
             ForEach(1...6, id: \.self) { k in
                 let n = engine.inputs.filter { $0.category == k }.count
                 tab(k, label: n > 0 ? "\(n)" : "")
@@ -1244,7 +1244,7 @@ struct InputBox: View {
             }
             if input.adjust.fitMode != 0 {
                 // the tile is shown as placed in Program; say so when it differs from the raw source
-                Text(input.adjust.fitMode == 1 ? "FILL" : "STRETCH")
+                Text(input.adjust.fitMode == 1 ? LH("FILL") : LH("STRETCH"))
                     .font(.system(size: 8, weight: .bold))
                     .padding(.horizontal, 3).padding(.vertical, 1)
                     .background(Color.black.opacity(0.65), in: RoundedRectangle(cornerRadius: 2))
@@ -1574,7 +1574,7 @@ struct AudioMixerPanel: View {
                         Image(systemName: "slider.horizontal.3")
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundColor(Theme.accent)
-                        Text(inputStripsCollapsed ? "Audio" : "Audio Mixer")
+                        Text(inputStripsCollapsed ? LH("Audio") : LH("Audio Mixer"))
                             .font(.system(size: 11, weight: .bold))
                             .lineLimit(1)
                             .fixedSize(horizontal: true, vertical: false)
@@ -1584,7 +1584,7 @@ struct AudioMixerPanel: View {
                     HStack(spacing: 5) {
                         Image(systemName: ModuleKind.audioMixer.symbol)
                             .font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
-                        Text("Audio Mixer").font(.system(size: 10, weight: .bold)).foregroundColor(.secondary).lineLimit(1)
+                        Text(LH("Audio Mixer")).font(.system(size: 10, weight: .bold)).foregroundColor(.secondary).lineLimit(1)
                     }
                     .layoutPriority(-1)
                     .contextMenu {
@@ -1610,7 +1610,7 @@ struct AudioMixerPanel: View {
                 Spacer(minLength: 4)
                 if !inputStripsCollapsed && !engine.visibleBuses.isEmpty {
                     Picker("", selection: $faderBusStored) {
-                        Text("M").tag(0)
+                        Text(LH("M")).tag(0)
                         ForEach(engine.visibleBuses, id: \.self) { b in Text(AudioBus.all[b]).tag(b) }
                     }
                     .pickerStyle(.segmented)
@@ -1714,7 +1714,7 @@ struct AudioMixerPanel: View {
 
             ScrollView(.horizontal, showsIndicators: true) {
                 HStack(alignment: .top, spacing: 2) {
-                    ChannelStrip(title: "Master", volume: Bindable(engine).masterVolume, muted: Bindable(engine).masterMuted,
+                    ChannelStrip(title: LH("Master"), volume: Bindable(engine).masterVolume, muted: Bindable(engine).masterMuted,
                                  meter: { engine.audioMixer.master }, highlight: Theme.accent,
                                  fx: Bindable(engine).busSettings[0].fx, eqStrip: DetailedEQ.ref(bus: 0), onTitleTap: { faderBusStored = 0 }) {
                         Color.clear
@@ -1759,7 +1759,7 @@ struct AudioOutputsSheet: View {
     @Environment(\.dismiss) private var dismiss
     private let devices = CoreAudioOutputs.devices()
 
-    private var names: [String] { ["Master", "Bus A", "Bus B", "Bus C", "Bus D", "Bus E", "Bus F", "Bus G", "Headphones"] }
+    private var names: [String] { [LH("Master"), LH("Bus A"), LH("Bus B"), LH("Bus C"), LH("Bus D"), LH("Bus E"), LH("Bus F"), LH("Bus G"), LH("Headphones")] }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -1858,7 +1858,7 @@ struct PluginRow: View {
         if delayMs != 0 { parts.append((delayMs > 0 ? "+" : "") + "\(delayMs)ms") }   // 2.9.1: audio delay
         let builtIn = parts.joined(separator: "·")
         let au = auCount > 0 ? Text("AU\(auCount)").foregroundColor(AUChainBox.enabled ? .white : Color(white: 0.5)) : nil
-        if builtIn.isEmpty { return au ?? Text("FX").foregroundColor(Color(white: 0.6)) }
+        if builtIn.isEmpty { return au ?? Text(LH("FX")).foregroundColor(Color(white: 0.6)) }
         let b = Text(builtIn).foregroundColor(.white)
         return au.map { b + Text("·").foregroundColor(.white) + $0 } ?? b
     }
@@ -1873,8 +1873,8 @@ struct PluginRow: View {
         HStack(spacing: 2) {
             Menu {
                 Toggle(L("노이즈 감소"), isOn: $fx.denoiseOn)
-                Toggle("Gate", isOn: $fx.gateOn)
-                Toggle("EQ", isOn: $fx.eqOn)
+                Toggle(LH("Gate"), isOn: $fx.gateOn)
+                Toggle(LH("EQ"), isOn: $fx.eqOn)
                 Toggle(L("컴프레서"), isOn: $fx.compOn)
                 Divider()
                 // one settings item per plugin; EQ opens its full editor (graph, bands, spectrum) when it has one
@@ -1990,9 +1990,9 @@ enum PluginKind: String, CaseIterable, Identifiable {
     case denoise, gate, eq, comp
     var id: String { rawValue }
     var title: String {
-        switch self { case .denoise: return L("노이즈 감소"); case .gate: return "Gate"; case .eq: return "EQ"; case .comp: return L("컴프레서") }
+        switch self { case .denoise: return L("노이즈 감소"); case .gate: return LH("Gate"); case .eq: return LH("EQ"); case .comp: return L("컴프레서") }
     }
-    var short: String { switch self { case .denoise: return "NR"; case .gate: return "GATE"; case .eq: return "EQ"; case .comp: return "COMP" } }
+    var short: String { switch self { case .denoise: return LH("NR"); case .gate: return LH("GATE"); case .eq: return LH("EQ"); case .comp: return LH("COMP") } }
     func isOn(_ f: AudioFX) -> Bool {
         switch self { case .denoise: return f.denoiseOn; case .gate: return f.gateOn; case .eq: return f.eqOn; case .comp: return f.compOn }
     }
@@ -2145,7 +2145,7 @@ struct BusChannelStrip: View {
                      onTitleTap: { faderBus = faderBus == b ? 0 : b }, onTitleDoubleTap: { renaming = true }) {
             HStack(spacing: MixerLook.gap) {
                 MixerKey(color: engine.busSettings[b].sendToMaster ? MixerLook.blue : MixerLook.key,
-                         action: { engine.busSettings[b].sendToMaster.toggle() }) { Text("M") }
+                         action: { engine.busSettings[b].sendToMaster.toggle() }) { Text(LH("M")) }
                     .help(L("Master로 보내기 (BusXSendToMaster)"))
                 MixerKey(color: engine.busSettings[b].solo ? .yellow : MixerLook.key,
                          action: { engine.busSettings[b].solo.toggle() }) {
@@ -2158,7 +2158,7 @@ struct BusChannelStrip: View {
         .popover(isPresented: $renaming) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(Lf("Bus %@ 이름", AudioBus.all[b])).font(.headline)
-                TextField("Bus " + AudioBus.all[b], text: Bindable(engine).busSettings[b].name)
+                TextField(LH("Bus ") + AudioBus.all[b], text: Bindable(engine).busSettings[b].name)
                     .textFieldStyle(.roundedBorder).frame(width: 200)
                     .onSubmit { renaming = false }
                 HStack(spacing: 6) {
@@ -2204,7 +2204,7 @@ struct AddBusColumn: View {
             } label: {
                 VStack(spacing: 4) {
                     Image(systemName: "plus").font(.system(size: 12, weight: .bold))
-                    Text("Bus").font(.system(size: 9, weight: .semibold))
+                    Text(LH("Bus")).font(.system(size: 9, weight: .semibold))
                 }
                 .foregroundColor(.secondary)
                 .frame(width: 30, height: 60)
@@ -2274,7 +2274,7 @@ struct BusManagerSheet: View {
                                     }
                                     .frame(width: 62)
                                 } else {
-                                    Text("Master").font(.system(size: 11, weight: .bold))
+                                    Text(LH("Master")).font(.system(size: 11, weight: .bold))
                                 }
                                 BusMeterCell(index: k)
                             }
@@ -2553,7 +2553,7 @@ struct InputChannelStrip: View {
                     MixerKey(color: follows ? BC.ok : BC.pre, height: 24, action: {
                         var s = input.send(busName); s.followsFader.toggle(); input.setSend(busName, s)
                     }) {
-                        Text(follows ? "POST" : "PRE").lineLimit(1).minimumScaleFactor(0.6)
+                        Text(follows ? LH("POST") : LH("PRE")).lineLimit(1).minimumScaleFactor(0.6)
                     }
                     .help(follows ? Lf("버스 %@: 채널 페이더를 따라갑니다 (×). 누르면 자체 레벨", busName)
                                   : Lf("버스 %@: 채널 페이더와 상관없는 자체 레벨. 누르면 페이더 따라감", busName))
@@ -2645,7 +2645,7 @@ struct InputChannelStrip: View {
     private func busButton(_ bus: String) -> some View {
         MixerKey(color: input.onBus(bus) ? MixerLook.blue : MixerLook.key, height: 24,
                  action: { input.setBus(bus, !input.onBus(bus)) }) { Text(bus) }
-            .help(bus == "M" ? "Master" : "Bus \(bus)")
+            .help(bus == "M" ? LH("Master") : "Bus \(bus)")
     }
 
     /// buses this input uses that have no inline button
@@ -2663,10 +2663,10 @@ enum InputAudioState: Equatable {
 
     var label: String {
         switch self {
-        case .onAir: return "ON AIR"
-        case .auto: return "AUTO"
-        case .on: return "ON"
-        case .mute: return "MUTE"
+        case .onAir: return LH("ON AIR")
+        case .auto: return LH("AUTO")
+        case .on: return LH("ON")
+        case .mute: return LH("MUTE")
         case .muteOnly(let b): return "MUTE \(b)"
         }
     }
@@ -2995,7 +2995,7 @@ struct ChannelStrip<Accessory: View>: View {
                 Image(systemName: st?.symbol ?? (muted ? "speaker.slash.fill" : "speaker.wave.2.fill"))
                     .font(.system(size: k ? 9 : 12, weight: .semibold))
                 Rectangle().fill(Color.black.opacity(0.45)).frame(width: 1, height: k ? 12 : 16)
-                Text(st?.label ?? (muted ? "MUTE" : "ON"))
+                Text(st?.label ?? (muted ? LH("MUTE") : LH("ON")))
                     .font(.system(size: k ? 9 : 12, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
             }
             .foregroundColor(st == .auto ? Color(white: 0.75) : (st?.isMuteOnly == true ? .black : .white))
@@ -3014,7 +3014,7 @@ struct ChannelStrip<Accessory: View>: View {
         if let set = setAudioState, let st = audioState {
             Button((st == .auto || st == .onAir ? "✓ " : "") + "AUTO") { set(.auto) }
             Button((st == .on ? "✓ " : "") + "ON") { set(.on) }
-            Button((st == .mute ? "✓ " : "") + (muteOnly == nil ? "MUTE" : L("MUTE (전체)"))) { set(.mute) }
+            Button((st == .mute ? "✓ " : "") + (muteOnly == nil ? LH("MUTE") : L("MUTE (전체)"))) { set(.mute) }
             if let b = muteOnly {
                 Button((st == .muteOnly(b) ? "✓ " : "") + (b == "M" ? L("MUTE 마스터만") : Lf("MUTE 버스 %@만", b))) { set(.muteOnly(b)) }
             }
@@ -3189,7 +3189,7 @@ private struct GuestTileBadge: View {
                 Circle().fill(g.ready ? Color.green : Theme.live).frame(width: 7, height: 7)
                 Text(g.label).lineLimit(1)
                 if g.live {
-                    Text("LIVE").font(.system(size: 9, weight: .heavy))
+                    Text(LH("LIVE")).font(.system(size: 9, weight: .heavy))
                         .padding(.horizontal, 4).padding(.vertical, 1)
                         .background(Theme.live).clipShape(RoundedRectangle(cornerRadius: 2))
                 }

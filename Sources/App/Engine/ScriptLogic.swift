@@ -21,13 +21,13 @@ enum ScriptLogic {
             let words = s.split(separator: " ", omittingEmptySubsequences: true)
             if words.first?.lowercased() == "sleep" {
                 guard words.count == 2, let ms = Int(words[1]), ms >= 0 else {
-                    errors.append(ScriptLine(line: n, message: "Sleep <milliseconds>")); continue
+                    errors.append(ScriptLine(line: n, message: LH("Sleep <milliseconds>"))); continue
                 }
                 steps.append(.sleep(min(ms, maxSleepMs), line: n)); continue
             }
             if let q = s.firstIndex(of: "?") { s = String(s[s.index(after: q)...]) }   // a pasted URL or "?Function=…"
             guard let f = function(of: s), !f.isEmpty else {
-                errors.append(ScriptLine(line: n, message: "Function=… missing")); continue
+                errors.append(ScriptLine(line: n, message: LH("Function=… missing"))); continue
             }
             steps.append(.call(s, line: n))
         }

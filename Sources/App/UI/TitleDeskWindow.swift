@@ -115,7 +115,7 @@ struct TitleDeskWindow: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Text("H TITLE DESK").font(.system(size: 13, weight: .heavy))
+            Text(LH("H TITLE DESK")).font(.system(size: 13, weight: .heavy))
             Picker("", selection: $detail) {
                 Label(L("갤러리"), systemImage: "square.grid.2x2").tag(false)
                 Label(L("데스크"), systemImage: "rectangle.split.2x1").tag(true)
@@ -376,7 +376,7 @@ struct TitleDeskWindow: View {
                 .aspectRatio(16 / 9, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: 4))
                 if onAir || isNext {
-                    Text(onAir ? "PGM" : "PVW").font(.system(size: 9, weight: .heavy, design: .monospaced))
+                    Text(onAir ? LH("PGM") : LH("PVW")).font(.system(size: 9, weight: .heavy, design: .monospaced))
                         .foregroundColor(onAir ? .white : .black)
                         .padding(.horizontal, 4).background(onAir ? Theme.program : Theme.preview).padding(4)
                 }
@@ -501,9 +501,9 @@ struct TitleDeskWindow: View {
             if grp(gi).toggle {
                 onOffKey(c, onAir: onAir)
             } else if onAir {
-                Text("ON AIR").font(.system(size: 9, weight: .heavy)).foregroundColor(.white).padding(.horizontal, 4).background(Theme.program)
+                Text(LH("ON AIR")).font(.system(size: 9, weight: .heavy)).foregroundColor(.white).padding(.horizontal, 4).background(Theme.program)
             } else if isNext {
-                Text("NEXT").font(.system(size: 9, weight: .heavy)).foregroundColor(.black).padding(.horizontal, 4).background(Theme.preview)
+                Text(LH("NEXT")).font(.system(size: 9, weight: .heavy)).foregroundColor(.black).padding(.horizontal, 4).background(Theme.preview)
             }
         }
         .padding(.vertical, 4).padding(.trailing, 6)
@@ -537,7 +537,7 @@ struct TitleDeskWindow: View {
                     }
                 }
             }
-            monitor("PROGRAM", color: Theme.program) {
+            monitor(LH("PROGRAM"), color: Theme.program) {
                 MonitorView(fps: 25, source: { [weak engine] in engine?.programSlot.latest() })
             }
         }
@@ -802,7 +802,7 @@ struct TitleDeskWindow: View {
     private var takeBar: some View {
         let pending = editPending
         return HStack(spacing: 10) {
-            key("◀ PREV", sub: "↑", help: L("이전 카드 (↑)")) { desk.select(next: false) }
+            key(LH("◀ PREV"), sub: "↑", help: L("이전 카드 (↑)")) { desk.select(next: false) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("번호 + ↩")).font(.system(size: 9, weight: .semibold)).foregroundColor(.secondary)
                 Text(desk.typedNumber.isEmpty ? (nextNumber.map(String.init) ?? "–") : desk.typedNumber + "_")
@@ -813,7 +813,7 @@ struct TitleDeskWindow: View {
             .help(L("숫자를 누르고 ↩: 그 번호의 카드를 NEXT로"))
             Button { desk.take(nil, engine) } label: {
                 VStack(spacing: 2) {
-                    Text(pending ? L("변경 적용 (TAKE)") : "TAKE").font(.system(size: pending ? 22 : 28, weight: .heavy)).lineLimit(1)
+                    Text(pending ? L("변경 적용 (TAKE)") : LH("TAKE")).font(.system(size: pending ? 22 : 28, weight: .heavy)).lineLimit(1)
                     Text(fKeys ? "F1 · Space" : "Space").font(.system(size: 10, design: .monospaced)).opacity(0.8)
                 }
                 .foregroundColor(.white)
@@ -825,9 +825,9 @@ struct TitleDeskWindow: View {
             .disabled(desk.next == nil)
             .help(pending ? L("방송 중인 카드의 글자를 바꿨습니다. TAKE로 다시 내보내면 적용됩니다 (UPDATE ⌘↩: 내리지 않고 글자만)")
                           : L("다음 카드를 방송에"))
-            key("NEXT ▶", sub: fKeys ? "F3 · ↓" : "↓", help: L("다음 카드 (↓)")) { desk.select(next: true) }
-            key("OUT", sub: fKeys ? "F2 · Esc" : "Esc", help: L("이 타이틀의 오버레이를 내립니다 · 두 번 = 바로 컷 · 모두 내리기 ⇧Esc")) { desk.out(nil, engine) }
-            key("UPDATE", sub: "⌘↩", help: L("방송 중인 카드의 바꾼 글자만 바로 바꿉니다 (내리고 올리지 않음)")) { desk.update(engine) }
+            key(LH("NEXT ▶"), sub: fKeys ? "F3 · ↓" : "↓", help: L("다음 카드 (↓)")) { desk.select(next: true) }
+            key(LH("OUT"), sub: fKeys ? "F2 · Esc" : "Esc", help: L("이 타이틀의 오버레이를 내립니다 · 두 번 = 바로 컷 · 모두 내리기 ⇧Esc")) { desk.out(nil, engine) }
+            key(LH("UPDATE"), sub: "⌘↩", help: L("방송 중인 카드의 바꾼 글자만 바로 바꿉니다 (내리고 올리지 않음)")) { desk.update(engine) }
         }
         .padding(10)
     }

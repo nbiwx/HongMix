@@ -269,6 +269,8 @@ if [ "$HAVE_CEF" = 1 ]; then
   for H in "$APP/Contents/Frameworks/"HongMix\ Helper*.app; do codesign --force --sign "$SIGN_ID" "$H" >>"$LOG" 2>&1; done
   codesign --force --sign "$SIGN_ID" "$APP/Contents/Helpers/HongMix Web Host.app" >>"$LOG" 2>&1
 fi
+# zh-cn: bundle FFmpeg/SRT dylibs into Contents/Frameworks and make all load paths bundle-relative
+[ "${HONGMIX_SKIP_BUNDLE_DYLIBS:-0}" = 1 ] || bash scripts/bundle-dylibs.sh "$APP" "$SIGN_ID" || { echo "BUILD FAILED — dylib bundling"; exit 1; }
 codesign --force --sign "$SIGN_ID" "$APP" >>"$LOG" 2>&1 || echo "  (codesign 경고 — 로그 참고)"
 
 echo "BUILD SUCCEEDED → $APP"

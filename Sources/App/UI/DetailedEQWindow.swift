@@ -24,8 +24,8 @@ enum DetailedEQ {
     }
     static func partTitle(_ part: Int) -> String {
         switch part {
-        case 4: return "HP"
-        case 5: return "LP"
+        case 4: return LH("HP")
+        case 5: return LH("LP")
         default: return "\(part + 1)"
         }
     }
@@ -135,7 +135,7 @@ struct DetailedEQWindow: View {
 
     /// Master, the buses in use, then the inputs with sound (as the mixer shows them).
     private var strips: [StripItem] {
-        var s = [StripItem(id: DetailedEQ.ref(bus: 0), title: "Master")]
+        var s = [StripItem(id: DetailedEQ.ref(bus: 0), title: LH("Master"))]
         for b in 1..<AudioMixer.busCount where engine.busInUse(b) {
             s.append(StripItem(id: DetailedEQ.ref(bus: b), title: engine.busSettings[b].title(b)))
         }
@@ -603,8 +603,8 @@ struct EQPartPanel: View {
         VStack(alignment: .leading, spacing: 6) {
             Toggle(lowCut ? L("로우 컷") : L("하이 컷"), isOn: on)
             Picker("", selection: slope) {
-                Text("12 dB/oct").tag(12)
-                Text("24 dB/oct").tag(24)
+                Text(LH("12 dB/oct")).tag(12)
+                Text(LH("24 dB/oct")).tag(24)
             }
             .labelsHidden().frame(width: 110)
             .help(L("기울기"))
