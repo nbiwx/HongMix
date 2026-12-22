@@ -1118,9 +1118,18 @@ enum TitleFieldName {
         "Caption": "자막", "TeamA": "팀 A", "TeamB": "팀 B", "PlayerA": "선수 A", "PlayerB": "선수 B",
         "Name": "이름", "Country": "국가", "Level": "레벨", "Now": "지금", "Next1": "다음 1", "Next2": "다음 2",
         "NextLabel": "다음 라벨", "Blinds": "블라인드", "Chips": "칩", "ChipsLabel": "칩 라벨", "Pot": "팟"]
+    private static let chinese: [String: String] = [
+        "Headline": "主标题", "Description": "描述", "Label": "标签", "Time": "时间", "Period": "节次",
+        "Translation": "翻译", "Ticker": "滚动条", "ScoreA": "A 队得分", "ScoreB": "B 队得分", "Clock": "时钟",
+        "Caption": "字幕", "TeamA": "A 队", "TeamB": "B 队", "PlayerA": "选手 A", "PlayerB": "选手 B",
+        "Name": "姓名", "Country": "国家", "Level": "级别", "Now": "当前", "Next1": "下一位 1", "Next2": "下一位 2",
+        "NextLabel": "下一位标签", "Blinds": "盲注", "Chips": "筹码", "ChipsLabel": "筹码标签", "Pot": "底池"]
     static func display(_ id: String) -> String {
         let base = id.hasSuffix(".Text") ? String(id.dropLast(5)) : id
-        guard AppLanguage.current == .ko else { return base }
-        return korean[base] ?? base
+        switch AppLanguage.current {
+        case .ko: return korean[base] ?? base
+        case .zh: return chinese[base] ?? base
+        case .en: return base
+        }
     }
 }

@@ -160,7 +160,13 @@ struct ReplayView: View {
     }
 
     /// Clip bin header: Korean in KO, the uppercase deck style in EN (no key: "클립" etc. already mean other things).
-    private func hdr(_ ko: String, _ en: String) -> String { AppLanguage.current == .en ? en : ko }
+    private func hdr(_ ko: String, _ en: String) -> String {
+        switch AppLanguage.current {
+        case .ko: return ko
+        case .en: return en
+        case .zh: return LH(en)
+        }
+    }
 
     private func statusLine(_ s: ReplayStatus) -> String {
         let cams = replay.recording ? s.cameras : replay.settings.assignedCount

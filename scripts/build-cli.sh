@@ -59,9 +59,9 @@ mkdir -p build/module-cache
 : > "$LOG"
 rm -f build/logs/errors.txt
 
-NDI_INC="/Library/NDI SDK for Apple/include"
+NDI_INC="${HONGMIX_NDI_INC:-/Library/NDI SDK for Apple/include}"
 DL_INC="ThirdParty/DeckLinkSDK/include"
-SRT_DIR="$BREW/opt/srt"
+SRT_DIR="${HONGMIX_SRT_DIR:-$BREW/opt/srt}"
 CFLAGS=(-O2 -arch arm64 -isysroot "$SDK" -mmacosx-version-min=14.0 -ISources/Core -I"$FF/include" -I"$DL_INC" -ffile-prefix-map="$PWD"=.)
 [ -f "$SRT_DIR/include/srt/srt.h" ] && CFLAGS+=(-I"$SRT_DIR/include")
 [ -d "$NDI_INC" ] && CFLAGS+=(-I"$NDI_INC")
@@ -164,6 +164,8 @@ sed -e 's/$(EXECUTABLE_NAME)/HongMix/' -e 's/$(PRODUCT_BUNDLE_IDENTIFIER)/com.ho
     Resources/Info.plist > "$APP/Contents/Info.plist"
 cp Sources/Shaders/Mixer.metal "$APP/Contents/Resources/"
 [ -f Resources/en.json ] && cp Resources/en.json "$APP/Contents/Resources/"
+[ -f Resources/zh.json ] && cp Resources/zh.json "$APP/Contents/Resources/"
+[ -f Resources/zh-hardcoded.json ] && cp Resources/zh-hardcoded.json "$APP/Contents/Resources/"
 # English and Korean localizations: macOS uses them for its own menus (Edit, Window, Services…) and the
 # open / save panels — without them every Mac showed those in Korean (GitHub #7).
 for L in en ko; do
@@ -228,6 +230,8 @@ BS="$APP/Contents/Helpers/HongMix Backstage.app"
 rm -rf "$BS"; mkdir -p "$BS/Contents/MacOS" "$BS/Contents/Resources"
 cp "$APP/Contents/MacOS/HongMix" "$BS/Contents/MacOS/HongMix Backstage"
 [ -f Resources/en.json ] && cp Resources/en.json "$BS/Contents/Resources/"
+[ -f Resources/zh.json ] && cp Resources/zh.json "$BS/Contents/Resources/"
+[ -f Resources/zh-hardcoded.json ] && cp Resources/zh-hardcoded.json "$BS/Contents/Resources/"
 cat > "$BS/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

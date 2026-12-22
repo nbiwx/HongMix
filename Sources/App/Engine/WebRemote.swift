@@ -141,7 +141,7 @@ enum WebRemote {
     /// gets both; checked by scripts/check-i18n.py like L().
     static func WL(_ ko: String) -> [String] { [ko, AppLanguage.english[ko] ?? ko] }
 
-    static var appLang: String { AppLanguage.current == .en ? "en" : "ko" }
+    static var appLang: String { AppLanguage.current == .ko ? "ko" : "en" }
 
     static func fill(_ page: String, _ strings: [String: [String]]) -> String {
         let t = json(strings).replacingOccurrences(of: "</", with: "<\\/")
