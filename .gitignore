@@ -14,3 +14,10 @@ installers/vendor/Blackmagic_DeckLink_SDK_*.zip
 docs/screenshots/1.4.0/*.png
 !docs/screenshots/1.4.0/*-redacted.png
 __pycache__/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.keystore
