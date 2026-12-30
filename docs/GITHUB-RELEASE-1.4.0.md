@@ -40,27 +40,27 @@ HongMix 1.4.0 improves live capture, audio monitoring, startup feedback, and pro
 
 #### Main switcher
 
-![HongMix 1.4.0 main switcher](docs/screenshots/1.4.0/1.4.0-main-switcher-redacted.png)
+![HongMix 1.4.0 main switcher](screenshots/1.4.0/1.4.0-main-switcher-redacted.png)
 
 #### Live camera and audio metering
 
-![Live camera and audio](docs/screenshots/1.4.0/1.4.0-camera-live-audio-redacted.png)
+![Live camera and audio](screenshots/1.4.0/1.4.0-camera-live-audio-redacted.png)
 
 #### Camera/audio matching
 
-![Camera audio matching](docs/screenshots/1.4.0/1.4.0-camera-audio-match-redacted.png)
+![Camera audio matching](screenshots/1.4.0/1.4.0-camera-audio-match-redacted.png)
 
 #### DeckLink output configuration
 
-![DeckLink output settings](docs/screenshots/1.4.0/1.4.0-decklink-output-settings-redacted.png)
+![DeckLink output settings](screenshots/1.4.0/1.4.0-decklink-output-settings-redacted.png)
 
 #### DeckLink Fill & Key modes
 
-![DeckLink Fill and Key options](docs/screenshots/1.4.0/1.4.0-decklink-fill-key-options-redacted.png)
+![DeckLink Fill and Key options](screenshots/1.4.0/1.4.0-decklink-fill-key-options-redacted.png)
 
 #### Startup screen
 
-![HongMix startup](docs/screenshots/1.4.0/1.4.0-launch-redacted.png)
+![HongMix startup](screenshots/1.4.0/1.4.0-launch-redacted.png)
 
 ### Privacy
 
